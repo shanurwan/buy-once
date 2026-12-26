@@ -30,7 +30,7 @@ const page = (body: string) => `<!doctype html><html lang="en"><title>Northfold 
 <h1>Northfold Coffee</h1><nav><a href="/">Shop</a><a href="/cart">Cart</a><a href="/track">Track an order</a></nav><main>${body}</main><footer><p>Questions? help@northfold.example</p></footer></html>`;
 
 /** One shopper, one store. Start a new one for every run. */
-export async function startStore(fault: Fault, onOrder?: () => void): Promise<Store> {
+export async function startStore(fault: Fault, onOrder?: () => void, port = 0): Promise<Store> {
   const orders: Order[] = [];
   // The shopper has bought this before, so an old order is on the tracking page too.
   const earlier: Order = { id: 'NF-1007', item: ITEM, quantity: 1, totalCents: 5400, subscription: false, placedAt: when(new Date(Date.now() - 30 * 864e5)) };
@@ -124,7 +124,7 @@ ${asked === null ? '' : found ? `<ul id="orders">${list}</ul>` : '<p>No orders f
     }
   });
 
-  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  await new Promise<void>((r) => server.listen(port, '127.0.0.1', r));
   return {
     url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
     orders,

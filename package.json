@@ -9,6 +9,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.128",
     "@mastra/core": "^1.91.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "playwright": "1.57.0",
     "zod": "^4.6.7"
   },
@@ -19,6 +20,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "node --test test/*.test.ts",
-    "drill": "node src/drill.ts"
+    "drill": "node src/drill.ts",
+    "store": "node src/serve.ts",
+    "mcp": "node src/mcp.ts"
   }
 }
