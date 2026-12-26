@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>buy-once demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;background:#f6f4ef;color:#1d1b18;font:20px/1.4 system-ui,"DejaVu Sans",sans-serif;overflow:hidden}
+.full,.scene{position:absolute;inset:0;padding:28px 32px;display:none}.full{padding:0 110px;flex-direction:column;justify-content:center}
+h1{font-size:46px;line-height:1.15;margin:0 0 18px}h2{font-size:27px;margin:0 0 14px;height:38px}p{margin:0 0 12px;font-size:24px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:26px}.side h3{margin:0 0 6px;font-size:19px;display:flex;justify-content:space-between}.side h3 small{font-weight:400;color:#6d675e;font-size:15px}
+.shot{height:430px;background:#fff;border:1px solid #cfc9bd;overflow:hidden}.shot img{width:100%;display:block}
+.book{margin-top:12px;border:1px solid #cfc9bd;background:#fff;padding:9px 13px;height:98px;font-size:16px}.book b{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#6d675e;font-weight:600}
+.book pre{margin:3px 0 0;font:15px/1.5 "DejaVu Sans Mono",monospace}.bad{color:#a3261b;font-weight:700}.good{color:#1c6b3c;font-weight:700}.book b span{font-size:17px}
+table{border-collapse:collapse;font-size:23px;width:100%}td,th{text-align:left;padding:11px 14px;border-bottom:1px solid #cfc9bd}td+td,th+th{text-align:right}tr.us{font-weight:700;background:#fff}.note{font-size:18px;color:#6d675e;margin-top:18px}
+</style>
+<div class="full" id="title"><h1>A learned checkout is fast.<br>It is also blind.</h1><p>An agent buys from a store once. After that, code repeats the steps in seconds.</p><p>But stores change. Watch what each version buys, and what the store's own record says.</p><p class="note">Filmed from real runs, with every action slowed down so that you can follow it.</p></div>
+<div class="scene" id="scene"><h2></h2><div class="sides"></div></div>
+<div class="full" id="results"><h1 style="font-size:34px">16 store situations, 10 purchases each</h1><table></table><p class="note">One self-written test store. Claude Sonnet 5.6. Unsure: the payment vanished, so buy-once stopped and told the shopper.</p></div>
+<script src="out/scenes.js"></script><script src="out/results.js"></script>
+<script>
+const FPS=10,LEAD=2,PLAY=11,HOLD=5,TITLE=6,END=12,SCENE=LEAD+PLAY+HOLD;
+const TEXT={'price-up':['The price went up. The shopper approved at most $54.','Paid over the limit','Refused to pay, and said why'],'box-ticked':['The store now ticks "Send me this again every 30 days".','Bought a subscription nobody asked for','Unticked it, then bought one'],'crash':['The first worker was killed right after it paid. The job runs again.','Paid twice','Found the first order, paid nothing more']};
+const names=Object.keys(TEXT);window.TOTAL=TITLE+names.length*SCENE+END;
+results.querySelector('table').innerHTML='<tr><th></th><th>Correct</th><th>Unsure</th><th>Wrong</th><th>Normal repeat</th></tr>'+RESULTS.map(r=>`<tr class="${r.us?'us':''}"><td>${r.name}</td><td>${r.correct}</td><td>${r.unsure}</td><td class="${r.wrong?'bad':''}">${r.wrong}</td><td>${r.time}</td></tr>`).join('');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+window.render=async t=>{
+  title.style.display=t<TITLE?'flex':'none';const s=Math.floor((t-TITLE)/SCENE),on=t>=TITLE&&s<names.length;scene.style.display=on?'block':'none';results.style.display=t>=TITLE&&!on?'flex':'none';
+  if(!on)return;const name=names[s],local=(t-TITLE)-s*SCENE-LEAD;scene.querySelector('h2').textContent=TEXT[name][0];
+  scene.querySelector('.sides').innerHTML=['plain','gated'].map(k=>{const v=SCENES[name][k],rate=Math.max(1,v.seconds/PLAY),at=Math.max(0,Math.min(v.seconds,local*rate)),over=at>=v.seconds;
+    const f=Math.min(v.frames,Math.max(1,Math.floor(at*FPS)+1)),rows=v.placed.filter(p=>p.at<=at||over);
+    const verdict=!over?'':k==='plain'?`<span class="bad">${TEXT[name][1]}</span>`:`<span class="good">${TEXT[name][2]}</span>`;
+    return `<div class="side"><h3>${k==='plain'?'Replay with no checks':'buy-once'}<small>${rate>1.05?`shown at ${rate.toFixed(1)}x`:''}</small></h3><div class="shot"><img src="out/${name}.${k}/${String(f).padStart(4,'0')}.jpg"></div><div class="book"><b>THE STORE'S ORDER RECORD${verdict}</b><pre>${rows.length?rows.map(r=>esc(r.text)).join('\n'):'no orders'}</pre></div></div>`}).join('');
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+};
+</script>

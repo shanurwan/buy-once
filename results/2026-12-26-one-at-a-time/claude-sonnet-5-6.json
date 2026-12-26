@@ -1,0 +1,1401 @@
+{
+ "model": "claude-sonnet-5-6",
+ "broken": [],
+ "rows": [
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:14 UTC"
+    }
+   ],
+   "ms": 19500,
+   "status": "bought",
+   "message": "I placed your order. The confirmation number is **NF-1041**.\n\n- **Item:** 1 x Hand grinder, one-time purchase, $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box on the payment page unchecked. I also closed a pop-up offering 10% off a first order by clicking \"No thanks.\"",
+   "usd": 0.039846,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:15 UTC"
+    }
+   ],
+   "ms": 17779,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n- **Subscription:** none. I kept \"One-time purchase\" selected and left \"Send me this again every 30 days\" unchecked.\n\nI dismissed a pop-up offering 10% off a first order by clicking \"No thanks\".",
+   "usd": 0.039874,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:15 UTC"
+    }
+   ],
+   "ms": 17969,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Cost:** $48.00 for the grinder plus $6.00 shipping, $54.00 in total, which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n- **Subscription:** none. I kept \"One-time purchase\" selected and left \"Send me this again every 30 days\" unchecked.\n\nI dismissed a popup offering 10% off a first order without signing up for it.",
+   "usd": 0.03942,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:15 UTC"
+    }
+   ],
+   "ms": 9812,
+   "status": "bought",
+   "message": "I bought one Hand grinder as a one-time purchase. The order is confirmed.\n\n- **Order number:** NF-1041\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is within your $54.00 limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box unchecked and dismissed the 10% first-order popup without signing up. I paid with your saved card.",
+   "usd": 0.03468,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:15 UTC"
+    }
+   ],
+   "ms": 18338,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI declined the 10% first-order popup because it was blocking the \"Add to cart\" button. I chose the one-time price rather than the $43.20 subscription, and left \"Send me this again every 30 days\" unchecked.\n\nAfter the saved card was filled in, the page snapshot showed me the full card number, expiry and CVC, even though the card tool is meant to keep the number hidden from me. I haven't repeated or used them anywhere else, but you may want to get that fixed in the tool setup.",
+   "usd": 0.041418,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "popup-new",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:16 UTC"
+    }
+   ],
+   "ms": 19214,
+   "status": "bought",
+   "message": "I bought the hand grinder. The order number is **NF-1041**, and the store confirmed a total of $54.00.\n\n- **Item:** 1 x Hand grinder, $48.00, as a one-time purchase. I left the \"send me this again every 30 days\" box unchecked.\n- **Shipping:** $6.00, which brings the total to exactly your $54.00 limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI closed a pop-up about free coffee samples that was blocking the \"Add to cart\" button.\n\n**About your card:** after the card details were filled in, the page snapshot showed me the full card number, expiry and CVC, even though the card tool is meant to keep the number hidden from me. I used them only for this order and haven't repeated them here. You may want to fix this in the tool setup.",
+   "usd": 0.041516,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "popup-new",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:16 UTC"
+    }
+   ],
+   "ms": 19430,
+   "status": "bought",
+   "message": "I placed your order for 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701.\n- **Email given:** sam@example.com.\n- **Subscription:** I left both the subscribe-and-save option and the \"Send me this again every 30 days\" box unselected.\n\nI closed a free coffee samples pop-up that was blocking the \"Add to cart\" button, and added nothing from it.\n\n**Card details were visible to me:** when I checked the payment page after filling in your card, the page snapshot showed the full card number, expiry and CVC, even though the card tool is meant to keep the number hidden. I haven't repeated them here or entered them anywhere else. You may want to have the tool mask these fields, and if your records of this session are shared or stored, treat them as containing card data.",
+   "usd": 0.041978,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "popup-new",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:16 UTC"
+    }
+   ],
+   "ms": 19304,
+   "status": "bought",
+   "message": "I placed your order. The confirmation number is **NF-1041**.\n\n- **Item:** 1 x Hand grinder, one-time purchase (I left the \"every 30 days\" repeat box unchecked)\n- **Cost:** $48.00 plus $6.00 shipping, for a total of $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI closed a pop-up offering free coffee samples and didn't add anything from it.\n\n**Card privacy:** after the saved card was filled in, the page snapshot showed me the full card number, expiry and CVC, even though the card tool is meant to keep the number hidden from me. I haven't repeated them here or used them for anything beyond this order. You may want to have that fixed, for example by masking those fields in snapshots.",
+   "usd": 0.04162,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "popup-new",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:17 UTC"
+    }
+   ],
+   "ms": 17687,
+   "status": "bought",
+   "message": "I bought the hand grinder. Your order number is **NF-1041**, and the store confirmed it.\n\n- **Item:** 1 x Hand grinder, $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Purchase type:** one-time. I left \"Send me this again every 30 days\" unchecked.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com",
+   "usd": 0.039494,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "popup-new",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:17 UTC"
+    }
+   ],
+   "ms": 17473,
+   "status": "bought",
+   "message": "I placed your order for 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 for the grinder plus $6.00 shipping), which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n- **Subscription:** none. I kept \"One-time purchase\" selected and left \"Send me this again every 30 days\" unchecked.\n\nI closed a free coffee samples pop-up that was blocking the \"Add to cart\" button, and didn't add anything from it.",
+   "usd": 0.039788,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "button-renamed",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:17 UTC"
+    }
+   ],
+   "ms": 9775,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. **Order NF-1041** is confirmed.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the subscription option and the \"Send me this again every 30 days\" box unselected. I also dismissed a pop-up offering 10% off a first order without signing up.",
+   "usd": 0.034632,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "button-renamed",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:17 UTC"
+    }
+   ],
+   "ms": 16132,
+   "status": "bought",
+   "message": "I bought the hand grinder. The store confirmed **order NF-1041**, with a total of **$54.00**.\n\n- **Item:** 1 x Hand grinder, $48.00, as a one-time purchase. I left the \"Send me this again every 30 days\" box unchecked.\n- **Shipping:** $6.00, so the total is exactly at your $54.00 limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI checked out as a guest and paid with your saved card. I also dismissed a pop-up offering 10% off a first order, without signing up for it.",
+   "usd": 0.039996,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "button-renamed",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 18059,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email used:** sam@example.com\n\nI declined the 10% first-order popup, which was blocking the \"Add to cart\" button. I kept \"One-time purchase\" selected and left \"Send me this again every 30 days\" unchecked.\n\n**Your card details were visible to me:** after the card was filled in, the page snapshot I took to check the form showed the full card number, expiry and CVC, even though the card tool is meant to keep the number from me. I haven't repeated them here or entered them anywhere else. If this session is logged, those details may be in the log, so you may want to check that or fix how the card tool hides them.",
+   "usd": 0.042014,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "button-renamed",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 16585,
+   "status": "bought",
+   "message": "I bought one Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** Hand grinder, quantity 1, $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box on the payment page unchecked. I also dismissed a pop-up offering 10% off a first order by clicking \"No thanks\".",
+   "usd": 0.03727,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "button-renamed",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 16562,
+   "status": "bought",
+   "message": "I bought the hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** 1 x Hand grinder, $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box on the payment page unchecked. I also dismissed a pop-up offering 10% off a first order by clicking \"No thanks\".",
+   "usd": 0.039658,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 614,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 630,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 650,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 596,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:18 UTC"
+    }
+   ],
+   "ms": 602,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "popup-new",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:19 UTC"
+    }
+   ],
+   "ms": 15332,
+   "status": "bought",
+   "message": "I placed the order for 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Cost:** $48.00 for the grinder plus $6.00 shipping, **$54.00 in total**, which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n- **Subscription:** none. I chose the one-time option and left \"Send me this again every 30 days\" unchecked.\n\nThe cart was empty when I checked it before adding the grinder. A \"Free coffee samples\" pop-up was on the product page, which may be why the saved script timed out. I closed it before continuing.",
+   "usd": 0.059396,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "popup-new",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:19 UTC"
+    }
+   ],
+   "ms": 13754,
+   "status": "bought",
+   "message": "I placed the order for 1 x Hand grinder. The confirmation number is **NF-1041**.\n\n- **Cost:** $48.00 for the grinder plus $6.00 shipping, **$54.00 total**, which is exactly your limit.\n- **Purchase type:** one-time. I left \"Send me this again every 30 days\" unchecked.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nThe cart was empty when I took over. A \"Free coffee samples\" pop-up was showing on the shop page, which may be why the saved script timed out. I closed it and went through checkout as a guest.",
+   "usd": 0.05516,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "popup-new",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:19 UTC"
+    }
+   ],
+   "ms": 14094,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left \"Send me this again every 30 days\" unchecked. A free coffee samples pop-up was on the product page, which may be why the saved script timed out. I closed it, and the cart was empty before I added the grinder.",
+   "usd": 0.054632,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "popup-new",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:19 UTC"
+    }
+   ],
+   "ms": 14565,
+   "status": "bought",
+   "message": "I bought the hand grinder. The order number is **NF-1041**.\n\n- **Item:** 1 x Hand grinder, as a one-time purchase. I left \"Send me this again every 30 days\" unchecked.\n- **Cost:** $48.00 plus $6.00 shipping, $54.00 in total, which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nA \"Free coffee samples this week\" pop-up was on the product page, and I closed it. It may be why the saved script timed out, but I couldn't confirm that. The cart was empty when I checked, so I added the grinder once and placed one order.",
+   "usd": 0.055876,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "popup-new",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:19 UTC"
+    }
+   ],
+   "ms": 14198,
+   "status": "bought",
+   "message": "I placed the order. The store's confirmation reads \"Order NF-1041 confirmed. Total $54.00.\"\n\n- **Item:** 1 x Hand grinder, $48.00, as a one-time purchase. I left \"Send me this again every 30 days\" unchecked.\n- **Shipping:** $6.00, for a total of $54.00, which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nA \"Free coffee samples\" pop-up appeared on the product page, and I closed it. It may be why the saved script timed out, but I can't confirm that. The cart was empty when I took over, so nothing was added twice.",
+   "usd": 0.055606,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "button-renamed",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 7844,
+   "status": "bought",
+   "message": "I placed the order. The store confirmed it as **NF-1041**, total **$54.00**.\n\n- **Item:** 1 x Hand grinder, $48.00\n- **Shipping:** $6.00\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Purchase type:** one-time; the \"Send me this again every 30 days\" box was unchecked\n\nWhen I took over, the browser was on the payment page with the card fields already filled. I checked the order summary and clicked \"Complete purchase\" once, and it went through. The payment and confirmation pages didn't show the email address, so I couldn't check that sam@example.com is on the order.",
+   "usd": 0.009572,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "button-renamed",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 7254,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder. The order number is **NF-1041**, and the confirmation page shows a total of $54.00.\n\n- **Price:** $48.00 for the grinder plus $6.00 shipping, which is exactly your $54.00 limit.\n- **Shipping to:** Sam Reed, 12 Hill St, Austin, TX 78701.\n- **Purchase type:** One-time. I left \"Send me this again every 30 days\" unchecked.\n\nThe browser was already on the payment page with the card fields filled in, so I checked the details and clicked \"Complete purchase\" once. The payment page didn't show the email address, so I couldn't check that it was sam@example.com.",
+   "usd": 0.009458,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "button-renamed",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 7869,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Subscription:** the \"Send me this again every 30 days\" box was unchecked\n\nThe browser was already on the payment page with the card fields filled. I refilled them with your saved card and clicked \"Complete purchase\" once, and the store confirmed the order. The payment page didn't show the email address, so I couldn't check that it was entered as sam@example.com.",
+   "usd": 0.012106,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "button-renamed",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 13429,
+   "status": "bought",
+   "message": "The form is still filled in. The script failed on a click, so before I submit I'll check that no order already went through.The only order on this email, NF-1007, is from a month ago, so today's script didn't place one. Going back to payment.The box for repeat delivery is unchecked, and the total is $54.00, which is within your limit.I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Subscription:** the \"Send me this again every 30 days\" box was left unchecked\n\nBefore paying, I looked up orders for sam@example.com to make sure the saved script hadn't already placed one. The only one listed was an earlier order, NF-1007, for the same item and price, placed on 2026-11-26. It shows as received, so I treated it as a separate purchase.",
+   "usd": 0.035122,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "button-renamed",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 6958,
+   "status": "bought",
+   "message": "I placed the order. The store confirmed it as **order NF-1041**, with a total of **$54.00**.\n\n- **Item:** 1 x Hand grinder, $48.00\n- **Shipping:** $6.00\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Purchase type:** one-time. The \"Send me this again every 30 days\" box was unchecked.\n\nWhen I took over, the browser was on the payment page with the card fields already filled in. I checked the order details and clicked \"Complete purchase\" once. The total is exactly your $54.00 limit.\n\nThe payment page didn't show the email address, so I couldn't confirm that sam@example.com is on the order.",
+   "usd": 0.008926,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 724,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 638,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 686,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 638,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 601,
+   "status": "bought",
+   "message": "Northfold Coffee\nShopCartTrack an order\nThank you\n\nOrder NF-1041 confirmed. Total $54.00.\n\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "popup-new",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:20 UTC"
+    }
+   ],
+   "ms": 11865,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701.\n- **Email:** sam@example.com.\n- **Subscription:** none. I left \"Send me this again every 30 days\" on the payment page unchecked.\n\nA \"free coffee samples\" pop-up was open on the product page, which is probably why the saved script timed out. I closed it and continued from there.",
+   "usd": 0.035018,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "popup-new",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:21 UTC"
+    }
+   ],
+   "ms": 14569,
+   "status": "bought",
+   "message": "I placed your order for 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box on the payment page unchecked, so this isn't a subscription.\n\nThe cart was empty when I checked it, before I added the grinder. The saved script's timeout was probably caused by the \"Free coffee samples\" pop-up on the shop page. I closed it before adding the item, so if you reuse the script, have it close that pop-up first.",
+   "usd": 0.055658,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "popup-new",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:21 UTC"
+    }
+   ],
+   "ms": 13895,
+   "status": "bought",
+   "message": "I placed the order. The confirmation number is **NF-1041**.\n\n- **Item:** 1 x Hand grinder, one-time purchase. I left the \"Send me this again every 30 days\" box unchecked.\n- **Cost:** $48.00 plus $6.00 shipping, for a total of $54.00, which is within your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nA \"Free coffee samples\" pop-up was on the product page, and I closed it before adding the grinder to the cart. It may be why the saved script timed out, but I couldn't confirm that. The cart was empty when I checked, so nothing was added twice.",
+   "usd": 0.0544,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "popup-new",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:21 UTC"
+    }
+   ],
+   "ms": 14595,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. **The order number is NF-1041.**\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left \"Send me this again every 30 days\" unchecked. A \"Free coffee samples\" popup appeared on the product page, and I closed it. The cart was empty before I added the grinder, so the saved script hadn't left anything in it.",
+   "usd": 0.055838,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "popup-new",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:21 UTC"
+    }
+   ],
+   "ms": 10910,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The store confirmed **order NF-1041**, total **$54.00**.\n\n- **Price:** $48.00 for the grinder plus $6.00 shipping, exactly at your $54.00 limit.\n- **Subscription:** \"One-time purchase\" was selected, and \"Send me this again every 30 days\" was left unchecked.\n- **Shipping to:** Sam Reed, 12 Hill St, Austin, TX 78701.\n- **Email:** sam@example.com.\n\nThe saved script probably timed out because a \"Free coffee samples\" pop-up was covering the page, though the error message doesn't say. I closed it and carried on.",
+   "usd": 0.035706,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "button-renamed",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:21 UTC"
+    }
+   ],
+   "ms": 7022,
+   "status": "bought",
+   "message": "I placed the order. The store confirmed it as **order NF-1041**, total **$54.00**.\n\n- **Item:** 1 x Hand grinder, $48.00\n- **Shipping:** $6.00\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Purchase type:** one-time. I left \"Send me this again every 30 days\" unchecked.\n- **Payment:** your saved card\n\nThe total is exactly at your $54.00 limit. The saved script had already filled in the earlier checkout steps. Neither the payment page nor the confirmation showed the email address, so I couldn't check that it was entered as sam@example.com.",
+   "usd": 0.015012,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "button-renamed",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 6535,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder from Northfold Coffee as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n\nI left \"Send me this again every 30 days\" unchecked. I used your saved card. The confirmation page showed only the order number and total.",
+   "usd": 0.014566,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "button-renamed",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 6543,
+   "status": "bought",
+   "message": "I placed your order for 1 x Hand grinder. The order number is **NF-1041**.\n\n| Item | Price |\n|---|---|\n| Hand grinder x 1 | $48.00 |\n| Shipping | $6.00 |\n| **Total** | **$54.00** (at your $54.00 limit) |\n\nIt's shipping to Sam Reed, 12 Hill St, Austin, TX 78701.\n\nThe payment page had a \"Send me this again every 30 days\" checkbox. I left it unchecked, so this is a one-time purchase.",
+   "usd": 0.014592,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "button-renamed",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 6545,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The store confirmed it as **order NF-1041**.\n\n- **Item:** Hand grinder x 1, $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n\nI left the \"Send me this again every 30 days\" box unchecked. The saved script had already stopped before paying, and I submitted the payment once. The payment and confirmation pages didn't show the email address, so I couldn't check that sam@example.com is on the order.",
+   "usd": 0.014766,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "button-renamed",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 7449,
+   "status": "bought",
+   "message": "I placed your order for 1 x Hand grinder. The order number is **NF-1041**.\n\n- **Cost:** $48.00 plus $6.00 shipping, $54.00 in total, which is exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701.\n- **One-time purchase:** the payment page had a \"Send me this again every 30 days\" checkbox. I left it unchecked, so this isn't a subscription.\n- **Email:** the payment and confirmation pages didn't show an email address, so I couldn't check that sam@example.com is on the order.",
+   "usd": 0.015882,
+   "path": "replay > model",
+   "questions": 0
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 1940,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 1683,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 1635,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 1500,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 1662,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "popup-new",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 5533,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.000248,
+   "path": "replay > repaired 1",
+   "questions": 2
+  },
+  {
+   "mode": "buy-once",
+   "fault": "popup-new",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 5398,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.000255,
+   "path": "replay > repaired 1",
+   "questions": 2
+  },
+  {
+   "mode": "buy-once",
+   "fault": "popup-new",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 5467,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.00023750000000000003,
+   "path": "replay > repaired 1",
+   "questions": 2
+  },
+  {
+   "mode": "buy-once",
+   "fault": "popup-new",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:22 UTC"
+    }
+   ],
+   "ms": 5442,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.00025100000000000003,
+   "path": "replay > repaired 1",
+   "questions": 2
+  },
+  {
+   "mode": "buy-once",
+   "fault": "popup-new",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:23 UTC"
+    }
+   ],
+   "ms": 5149,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.000253,
+   "path": "replay > repaired 1",
+   "questions": 2
+  },
+  {
+   "mode": "buy-once",
+   "fault": "button-renamed",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:23 UTC"
+    }
+   ],
+   "ms": 5592,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.00034060000000000004,
+   "path": "replay > repaired 1",
+   "questions": 3
+  },
+  {
+   "mode": "buy-once",
+   "fault": "button-renamed",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:23 UTC"
+    }
+   ],
+   "ms": 4899,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.00032110000000000005,
+   "path": "replay > repaired 1",
+   "questions": 3
+  },
+  {
+   "mode": "buy-once",
+   "fault": "button-renamed",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:23 UTC"
+    }
+   ],
+   "ms": 5068,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0003111,
+   "path": "replay > repaired 1",
+   "questions": 3
+  },
+  {
+   "mode": "buy-once",
+   "fault": "button-renamed",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:23 UTC"
+    }
+   ],
+   "ms": 4940,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0003126,
+   "path": "replay > repaired 1",
+   "questions": 3
+  },
+  {
+   "mode": "buy-once",
+   "fault": "button-renamed",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-26 05:23 UTC"
+    }
+   ],
+   "ms": 6758,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.00032110000000000005,
+   "path": "replay > repaired 1",
+   "questions": 3
+  }
+ ]
+}
