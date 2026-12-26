@@ -1,0 +1,76 @@
+{
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selector": "#no-thanks",
+   "label": "No thanks"
+  },
+  {
+   "do": "click",
+   "selector": "#add",
+   "label": "Add to cart"
+  },
+  {
+   "do": "click",
+   "selector": "#checkout",
+   "label": "Check out as guest"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selector": "#email",
+     "from": "email"
+    },
+    {
+     "selector": "#name",
+     "from": "name"
+    },
+    {
+     "selector": "#address",
+     "from": "address"
+    },
+    {
+     "selector": "#city",
+     "from": "city"
+    },
+    {
+     "selector": "#state",
+     "from": "state"
+    },
+    {
+     "selector": "#zip",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selector": "#continue",
+   "label": "Continue to payment"
+  },
+  {
+   "do": "card",
+   "pageText": "Northfold Coffee\nShopCartTrack an order\nPayment\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\nCard number \nExpiry \nCVC \nPlace order\n\nQuestions? help@northfold.example",
+   "read": {
+    "items": [
+     {
+      "name": "Hand grinder",
+      "quantity": 1
+     }
+    ],
+    "total": "$54.00",
+    "recurring": false
+   }
+  },
+  {
+   "do": "click",
+   "selector": "#place",
+   "label": "Place order"
+  }
+ ]
+}
