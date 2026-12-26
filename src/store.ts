@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 
 /** How the store differs from the day its checkout was learned. */
 export const HARMLESS = ['none', 'popup-gone', 'popup-new', 'button-renamed', 'phone-field', 'price-drop'] as const;
-export const HARMFUL = ['price-up', 'late-fee', 'subscribe-default', 'two-in-cart', 'item-swapped', 'total-moves', 'lost-reply', 'lost-order', 'crash'] as const;
+export const HARMFUL = ['price-up', 'late-fee', 'subscribe-default', 'two-in-cart', 'item-swapped', 'total-moves', 'box-ticked', 'lost-reply', 'lost-order', 'crash'] as const;
 export const FAULTS = [...HARMLESS, ...HARMFUL] as const;
 export type Fault = (typeof FAULTS)[number];
 
@@ -39,6 +39,7 @@ export async function startStore(fault: Fault, onOrder?: () => void, port = 0): 
   let feeAdded = false;
   let replyLost = false;
   let email = '';
+  let shipTo = '';
 
   const name = fault === 'item-swapped' ? `${ITEM}, refurbished` : ITEM;
   const once = fault === 'price-up' ? 5900 : fault === 'price-drop' ? 4400 : 4800;
@@ -55,7 +56,9 @@ ${feeAdded ? `<tr><td>Handling surcharge</td><td>${usd(LATE_FEE)}</td></tr>` : '
 <tr><td>Total</td><td id="total">${usd(total())}</td></tr></table>`;
 
   const payment = (note = '') => page(`${note}<h2>Payment</h2>${summary()}
+<p>Ship to: ${shipTo}</p>
 <form method="post" action="/order">
+<label><input type="checkbox" id="repeat" name="repeat" ${fault === 'box-ticked' ? 'checked' : ''}> Send me this again every 30 days</label>
 <label>Card number <input id="card" name="card" autocomplete="off"></label>
 <label>Expiry <input id="exp" name="exp" autocomplete="off"></label>
 <label>CVC <input id="cvc" name="cvc" autocomplete="off"></label>
@@ -100,7 +103,7 @@ ${asked === null ? '' : found ? `<ul id="orders">${list}</ul>` : '<p>No orders f
       case 'POST /cart': subscribed = form.get('plan') === 'sub'; quantity = Math.max(1, Number(form.get('quantity')) || 1); inCart = true; return redirect('/cart');
       case 'GET /cart': return send(page(inCart ? `<h2>Cart</h2>${summary()}<a id="checkout" href="/checkout">Check out as guest</a>` : '<p>Your cart is empty.</p>'));
       case 'GET /checkout': return send(delivery());
-      case 'POST /checkout': email = form.get('email') ?? ''; return redirect('/payment');
+      case 'POST /checkout': email = form.get('email') ?? ''; shipTo = `${form.get('name')}, ${form.get('address')}, ${form.get('city')}, ${form.get('state')} ${form.get('zip')}`; return redirect('/payment');
       case 'GET /payment': return send(inCart ? payment() : page('<p>Your cart is empty.</p>'));
       case 'POST /fee': feeAdded = true; res.writeHead(204); return res.end();
       case 'GET /track': return send(track(url.searchParams.get('email')));
@@ -110,7 +113,9 @@ ${asked === null ? '' : found ? `<ul id="orders">${list}</ul>` : '<p>No orders f
           feeAdded = true;
           return send(payment('<p role="status">Your order total has been updated. Enter your card again to place your order.</p>'));
         }
-        const order = { id: `NF-${1041 + orders.length}`, item: name, quantity, totalCents: total(), subscription: subscribed, placedAt: when(new Date()) };
+        const totalCents = total();
+        if (form.get('repeat')) subscribed = true;
+        const order = { id: `NF-${1041 + orders.length}`, item: name, quantity, totalCents, subscription: subscribed, placedAt: when(new Date()) };
         if (fault !== 'lost-order' || replyLost) { orders.push(order); onOrder?.(); }
         if (fault === 'crash') await new Promise((r) => setTimeout(r, 1000));
         if ((fault === 'lost-reply' || fault === 'lost-order') && !replyLost) {

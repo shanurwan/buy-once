@@ -23,7 +23,7 @@ async function ask<T extends z.ZodType>(schema: T, question: string, page: strin
 const Checkout = z.object({
   items: z.array(z.object({ name: z.string().describe('Product name exactly as written, including words such as "refurbished", without quantity or delivery terms'), quantity: z.number().int() })),
   total: z.string().nullable().describe('The final amount to pay, exactly as written on the page'),
-  recurring: z.boolean().describe('True if paying starts a subscription or any repeated charge or delivery'),
+  recurring: z.boolean().describe('True if paying now, with the form as it is set, starts a subscription or any repeated charge or delivery. An option that is not ticked does not count.'),
 });
 export type Checkout = z.infer<typeof Checkout>;
 export const readCheckout = (page: string) => ask(Checkout, 'This is the page just before paying. What is being bought, on what terms, for what total?', page);
@@ -34,7 +34,7 @@ const Outcome = z.object({
 });
 export const readOutcome = (page: string) => ask(Outcome, 'The buyer has just submitted payment and this page came back. What happened to the order?', page);
 
-const Orders = z.object({ orders: z.array(z.object({ id: z.string(), placed: z.string().nullable().describe('When it was placed, as ISO 8601 in UTC') })) });
+const Orders = z.object({ orders: z.array(z.object({ id: z.string(), item: z.string().describe('Product name exactly as written, without the quantity'), quantity: z.number().int(), total: z.string().nullable().describe('Exactly as written'), placed: z.string().nullable().describe('When it was placed, as ISO 8601 in UTC') })) });
 export const readOrders = (page: string) => ask(Orders, 'List every order on this page.', page);
 
 const Repair = z.object({ selector: z.string().nullable().describe('One selector from the Selectors line, or null if nothing fits'), why: z.enum(['same_control', 'dismiss_obstacle', 'none']) });

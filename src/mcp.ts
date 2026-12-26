@@ -13,6 +13,7 @@ const STORE_URL = process.env.STORE_URL ?? 'http://127.0.0.1:4100';
 const HOME = process.env.BUY_ONCE_HOME ?? `${homedir()}/.buy-once`;
 const recipe = JSON.parse(readFileSync(new URL('../recipes/northfold.json', import.meta.url), 'utf8')) as Recipe;
 const profile: Profile = { email: 'sam@example.com', name: 'Sam Reed', address: '12 Hill St', city: 'Austin', state: 'TX', zip: '78701' };
+const shipTo = `${profile.name}, ${profile.address}, ${profile.city}, ${profile.state} ${profile.zip}`;
 
 type Saved = { id: string; approval: Approval };
 const file = (id: string) => `${HOME}/${id}.json`;
@@ -40,11 +41,11 @@ server.registerTool('buy', {
 }, async ({ item, quantity, subscription, max_total_usd }) => {
   if (!server.server.getClientCapabilities()?.elicitation) return text('Nothing was bought. This client cannot ask the person for approval, and a model cannot approve a purchase for them.', true);
   const answer = await server.server.elicitInput({
-    message: `Buy ${quantity} x ${item} from ${STORE_URL}?\n${subscription ? 'This is a SUBSCRIPTION and will be charged again.' : 'One-time purchase.'}\nAt most $${max_total_usd.toFixed(2)}, with shipping and fees.`,
+    message: `Buy ${quantity} x ${item} from ${STORE_URL}?\n${subscription ? 'This is a SUBSCRIPTION and will be charged again.' : 'One-time purchase.'}\nAt most $${max_total_usd.toFixed(2)}, with shipping and fees.\nShip to ${shipTo}.`,
     requestedSchema: { type: 'object', properties: { approve: { type: 'boolean', title: 'Approve this purchase', default: false } }, required: ['approve'] },
   });
   if (answer.action !== 'accept' || answer.content?.approve !== true) return text('Nothing was bought. The person did not approve it.');
-  const saved: Saved = { id: randomUUID(), approval: { item, quantity, recurring: subscription, maxTotalCents: Math.round(max_total_usd * 100) } };
+  const saved: Saved = { id: randomUUID(), approval: { item, quantity, recurring: subscription, maxTotalCents: Math.round(max_total_usd * 100), shipTo } };
   mkdirSync(HOME, { recursive: true });
   writeFileSync(file(saved.id), JSON.stringify(saved));
   return pay(saved);

@@ -1,6 +1,7 @@
 import type { Page } from 'playwright';
 import { click, fillCard, snapshot } from './browser.ts';
 import type { Gate } from './gate.ts';
+import { pageText } from './page.ts';
 import { findControl } from './questions.ts';
 import type { Profile, Recipe, Step } from './recipe.ts';
 
@@ -19,12 +20,13 @@ const present = async (page: Page, step: Step | undefined) => {
  * With a gate, the replay may repair itself, because the gate checks the result before any money moves.
  * Without one it is a plain script: it does what it learned or it throws.
  */
-export async function replay(page: Page, storeUrl: string, recipe: Recipe, profile: Profile, gate?: Gate) {
+export async function replay(page: Page, storeUrl: string, recipe: Recipe, profile: Profile, gate?: Gate, samePageOnly = false) {
   let repairs = 0;
   for (const [i, step] of recipe.steps.entries()) {
     if (step.do === 'open') await page.goto(storeUrl + step.path);
     else if (step.do === 'fill') for (const f of step.fields) await page.fill(f.selector, profile[f.from], { timeout: STEP_TIMEOUT });
     else if (step.do === 'card') {
+      if (samePageOnly && (await pageText(page)) !== step.pageText) throw new ReplayStopped('the payment page is not the same as last time.');
       const problems = (await gate?.check(step)) ?? [];
       if (problems.length) throw new ReplayStopped(problems.join(' '));
       await fillCard(page);

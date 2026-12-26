@@ -1,4 +1,5 @@
 {
+ "payment": "/order",
  "steps": [
   {
    "do": "open",
@@ -55,7 +56,7 @@
   },
   {
    "do": "card",
-   "pageText": "Northfold Coffee\nShopCartTrack an order\nPayment\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\nCard number \nExpiry \nCVC \nPlace order\n\nQuestions? help@northfold.example",
+   "pageText": "Northfold Coffee\nShopCartTrack an order\nPayment\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\n\nShip to: Sam Reed, 12 Hill St, Austin, TX 78701\n\n Send me this again every 30 days\nCard number \nExpiry \nCVC \nPlace order\n\nQuestions? help@northfold.example\n\nForm:\nSend me this again every 30 days: not ticked",
    "read": {
     "items": [
      {
