@@ -4,6 +4,8 @@ A model learns a store's checkout once. After that, code repeats the purchase in
 
 TypeScript, [Mastra](https://mastra.ai), Playwright, and an MCP server.
 
+[Watch the demo (72 s, no sound)](https://github.com/shanurwan/buy-once/releases/download/v0.1.0/demo.mp4): a price rise, a hidden subscription, and a crash while paying.
+
 ![A replay with no checks buys a subscription; buy-once unticks the box and buys one](docs/demo.png)
 
 ## Why the gate
