@@ -77,8 +77,9 @@ async function clear(page: Page, gate: Gate, wanted: string, tried: string[], th
  * Repeat a learned checkout. No model runs unless a step fails.
  * With a gate, the replay may get itself unstuck, because the gate checks the result before any money moves.
  * Without one it is a plain script: it does what it learned or it throws. Each move against an obstacle is added to `moves`.
+ * `stopAtCard`: go as far as the card form and leave it empty.
  */
-export async function replay(page: Page, storeUrl: string, recipe: Recipe, profile: Profile, gate?: Gate, samePageOnly = false, moves: string[] = []) {
+export async function replay(page: Page, storeUrl: string, recipe: Recipe, profile: Profile, gate?: Gate, samePageOnly = false, moves: string[] = [], stopAtCard = false) {
   /** Try a step. If it fails, get rid of one thing at a time and try again. */
   const insist = async (wanted: string, target: Target | null, act: (l: Locator | null) => Promise<unknown>, skip?: () => Promise<boolean>) => {
     const tried: string[] = [];
@@ -122,9 +123,13 @@ export async function replay(page: Page, storeUrl: string, recipe: Recipe, profi
       // A popup over the form would also be read as part of the page, so it has to go first.
       await fields.find((f) => f.kind === 'number')!.locator.click({ trial: true, timeout: CLICK_TIMEOUT });
     });
+    if (stopAtCard) return;
     const problems = (await gate?.check()) ?? [];
     if (problems.length) throw new ReplayStopped(problems.join(' '));
     await andSettle(page, () => fillCard(page, profile.name), RENDER);
   };
-  for (const [i, step] of recipe.steps.entries()) await run(step, recipe.steps[i + 1]);
+  for (const [i, step] of recipe.steps.entries()) {
+    await run(step, recipe.steps[i + 1]);
+    if (stopAtCard && step.do === 'card') return;
+  }
 }

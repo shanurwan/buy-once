@@ -16,6 +16,20 @@ export const describe = (a: Approval, p: Profile, url: string) =>
 
 const order = (id: string | null) => `Order ${id} is confirmed.`;
 
+/** Go as far as the card form and read what the store wants for this basket. Nothing can be paid here: the gate has approved nothing. */
+export async function quote(browser: Browser, p: Omit<Purchase, 'model'>): Promise<{ totalCents: number } | { problems: string[] }> {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(6000);
+    const gate = await Gate.open(page, p.approval, `${p.journalDir}/${p.id}.jsonl`, p.recipe.payment, p.recipe.pages.map((k) => pageFor(k, p.profile)));
+    await replay(page, p.storeUrl, p.recipe, p.profile, gate, false, [], true);
+    return await gate.price();
+  } catch (e) {
+    return { problems: [(e as Error).message.split('\n')[0]!] };
+  } finally { await context.close().catch(() => {}); }
+}
+
 /** Repeat a purchase: replay first, a model if that fails, and one gate in front of the money for both. */
 export async function buyOnce(browser: Browser, p: Purchase): Promise<Outcome> {
   mkdirSync(p.journalDir, { recursive: true });

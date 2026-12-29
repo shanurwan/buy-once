@@ -73,6 +73,45 @@ No model sees the card number, in text or in pictures. Code fills it in and hide
 
 The larger model is Claude Sonnet 5.6 and the small one is Claude Haiku 5.5. Built with TypeScript, [Mastra](https://mastra.ai) and Playwright.
 
+## Let another agent shop with it
+
+buy-once is also an [MCP server](src/mcp.ts). The agent that calls it isn't trusted with the money:
+
+| Tool | What it does |
+|---|---|
+| `quote` | Fills a basket at the store and reads the real total. Buys nothing |
+| `buy` | Shows the person that basket and total, waits for their yes, then pays |
+| `order_status` | Says what became of it, from the record on disk. Pays nothing |
+
+**Who says yes?** An agent can always claim that the shopper agreed. So `buy` takes a quote id and nothing else, and the question goes straight to the person through their own client. They see the store's basket, not the agent's description of it. A no is final for that quote.
+
+**One quote is one purchase.** If the agent loses the answer and calls `buy` again, it gets the same order back, or a search for it, and never a second payment.
+
+[The tests](test/mcp.test.ts) use a calling agent that misbehaves:
+
+| What happens | Orders placed |
+|---|---|
+| The agent says that the person approved | 0 |
+| The client can't ask the person | 0 |
+| After the quote, the price, item, quantity or terms change | 0 |
+| The total rises while the card is filled in | 0 |
+| The yes is older than 15 minutes | 0 |
+| `buy` is called four times for one yes | 1 |
+| The server is killed while paying, then started again | 1 |
+
+The agent and the models are scripted in these tests, so they show what the code allows, not how well a real model shops through it. They need no API key.
+
+To try it, start a store that loses its reply after taking the payment:
+
+```
+npm run store -- lost-reply
+claude mcp add buy-once -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" -- node "$PWD/src/mcp.ts"
+```
+
+Ask for a quote on one Hand grinder, one-time.
+
+It knows this one store and shopper so far. A quote works only if the basket comes out as asked without help from the larger model, so asking for two grinders gets no quote. It also relies on the client to really ask: one that says yes by itself defeats this.
+
 ## Try it
 
 Needs Node 24 or later and an Anthropic API key in `ANTHROPIC_API_KEY`.
@@ -86,14 +125,7 @@ npm run popups -- --set held-out        # the other 14, $1 to $2
 npm run drill -- --modes buy-once       # a store that changes under the agent, under $1
 ```
 
-It also runs as an MCP server, so you can shop from your own client. This store loses its reply after taking the payment:
-
-```
-npm run store -- lost-reply
-claude mcp add buy-once -- node "$PWD/src/mcp.ts"
-```
-
-Ask for one Hand grinder, one-time, for at most $54. You approve the purchase in your client. A client that can't ask you can't buy.
+See [Let another agent shop with it](#let-another-agent-shop-with-it) to use it from your own MCP client.
 
 ## What it can't do yet
 

@@ -9,9 +9,13 @@ import { addressOf, sameAddress, STATES, tokensIn, type Payment } from './recipe
 /** What the buyer agreed to. */
 export type Approval = { item: string; quantity: number; recurring: boolean; maxTotalCents: number; shipTo: string };
 
-type Entry = { at: string; event: 'payment_sent' | 'ordered' | 'not_ordered'; orderId?: string | null; totalCents?: number };
+export type Entry = { at: string; event: 'payment_sent' | 'ordered' | 'not_ordered'; orderId?: string | null; totalCents?: number };
 
 const AMOUNT = /(?:US ?\$|USD ?\$?|\$) ?(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2}(?![\d.,]*\d)|(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2} ?USD\b/g;
+
+/** What is on disk about one purchase, oldest first. */
+export const readJournal = (journal: string): Entry[] =>
+  existsSync(journal) ? readFileSync(journal, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l) as Entry) : [];
 
 /** US dollars written in full, such as $1,054.50 or 54.00 USD. Anything else is refused, not guessed. */
 export const toCents = (text: string | null) => (text?.trim().match(AMOUNT)?.[0] === text?.trim() && text ? Number(text.replace(/\D/g, '')) : null);
@@ -196,9 +200,7 @@ export class Gate {
 
   #write(e: Omit<Entry, 'at'>) { appendFileSync(this.journal, JSON.stringify({ at: new Date().toISOString(), ...e }) + '\n', { flush: true }); }
 
-  #entries(): Entry[] {
-    return existsSync(this.journal) ? readFileSync(this.journal, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l) as Entry) : [];
-  }
+  #entries() { return readJournal(this.journal); }
 
   #attempts() { return this.#entries().filter((e) => e.event === 'payment_sent').length; }
 
@@ -244,6 +246,14 @@ export class Gate {
       // No reader, no payment.
       return [{ missing: false, message: `The page could not be read: ${(e as Error).message.slice(0, 200)}` }];
     }
+  }
+
+  /** What this page asks for the approved basket, read and checked as before a payment. Allows nothing: the card stays out. */
+  async price(): Promise<{ totalCents: number } | { problems: string[] }> {
+    const text = await pageText(this.#page);
+    const problems = await this.#problems(text, true);
+    if (problems.length) return { problems: problems.map((p) => p.message) };
+    return { totalCents: toCents((await this.#read(text)).read.total)! };
   }
 
   /** May the card be filled in here? Reasons why not. What the page does not say yet can wait until the order is placed. */
