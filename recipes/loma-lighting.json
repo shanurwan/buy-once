@@ -1,0 +1,231 @@
+{
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/checkouts/*/pay"
+  },
+  "card": [
+   {
+    "host": "127.0.0.1",
+    "path": "/hold"
+   }
+  ],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/cart/add.js"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkouts"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkouts/*/information"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkouts/*/shipping"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/hold"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Loma Desk Lamp, Sage $\"i]",
+    "internal:text=\"Loma Desk Lamp, Sage $68.00\"s"
+   ],
+   "label": "Loma Desk Lamp, Sage $68.00"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Add to cart\"i]",
+    "internal:text=\"Add to cart\"s"
+   ],
+   "label": "Add to cart"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Check out\"i]",
+    "internal:text=\"Check out\"s"
+   ],
+   "label": "Check out"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email\"i]",
+      "internal:text=\"Email\"s"
+     ],
+     "label": "Email",
+     "from": "email"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"First name\"i]",
+      "internal:text=\"First name\"s"
+     ],
+     "label": "First name",
+     "from": "firstName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Last name\"i]",
+      "internal:text=\"Last name\"s"
+     ],
+     "label": "Last name",
+     "from": "lastName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Address\"i]",
+      "internal:text=\"Address\"s"
+     ],
+     "label": "Address",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"City\"i]",
+      "internal:text=\"City\"s"
+     ],
+     "label": "City",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:label=\"State\"i",
+      "internal:text=\"Arizona California Colorado Florida Georgia Illinois Massachusetts New York Ohio\"s"
+     ],
+     "label": "Arizona California Colorado Florida Georgia Illinois Massachusetts New York Ohio",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"ZIP code\"i]",
+      "internal:text=\"ZIP code\"s"
+     ],
+     "label": "ZIP code",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue to shipping\"i]",
+    "internal:text=\"Continue to shipping\"s"
+   ],
+   "label": "Continue to shipping"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue to payment\"i]",
+    "internal:text=\"Continue to payment\"s"
+   ],
+   "label": "Continue to payment"
+  },
+  {
+   "do": "card",
+   "pageText": "Loma Lighting › Information › Shipping › Payment\nContact {{email}} Change\nShip to {{address}}, {{city}} {{state}} {{zip}}, United States Change\nPayment\nAll transactions are secure and encrypted.\nCard number\nExpiration date\nSecurity code\nPay now\nLoma Desk Lamp, Sage × 1 $68.00\nSubtotal $68.00\nShipping $8.50\nEstimated taxes $5.61\nTotal USD $82.11\nCard number\nExpiration date (MM / YY)\nSecurity code"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Pay now\"i]",
+    "internal:text=\"Pay now\"s"
+   ],
+   "label": "Pay now"
+  }
+ ],
+ "pages": [
+  {
+   "text": "LOMA All lights Track order Cart 0\nAll lights\nLoma Floor Lamp, Sage\n$149.00\nLoma Desk Lamp, Clay\n$68.00\nLoma Desk Lamp, Sage\n$68.00\nWarm Filament Bulb E26\n$9.00\n© Loma Lighting Track order",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "LOMA All lights Track order Cart 0\nLoma Desk Lamp, Sage\n$68.00\nSpun steel shade, dimmable, 1.8 m woven cord.\nAdd to cart\nShips in 2 days. 30 day returns.\nGoes with\nLoma Desk Lamp, Clay Loma Floor Lamp, Sage Warm Filament Bulb E26\n© Loma Lighting Track order",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "LOMA All lights Track order Cart 1\nLoma Desk Lamp, Sage\n$68.00\nSpun steel shade, dimmable, 1.8 m woven cord.\nAdd to cart\nShips in 2 days. 30 day returns.\nGoes with\nLoma Desk Lamp, Clay Loma Floor Lamp, Sage Warm Filament Bulb E26\n© Loma Lighting Track order\nCart ×\nLoma Desk Lamp, Sage – 1 + $68.00\nTaxes and shipping calculated at checkout\nCheck out",
+   "read": {
+    "items": [
+     {
+      "name": "Loma Desk Lamp, Sage",
+      "quantity": 1
+     }
+    ],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Loma Lighting › Information › Shipping › Payment\nContact\nEmail\nShipping address\nFirst name Last name\nAddress\nApartment, suite, etc. (optional)\nCity State\nZIP code\nContinue to shipping\nLoma Desk Lamp, Sage × 1 $68.00\nSubtotal $68.00\nShipping Calculated at next step\nEstimated taxes $5.61\nTotal USD $73.61\n\nForm:\nEmail: {{email}}\nFirst name: {{firstName}}\nLast name: {{lastName}}\nAddress: {{address}}\nApartment, suite, etc. (optional): \nCity: {{city}}\nState: {{stateName}}\nZIP code: {{zip}}",
+   "read": {
+    "items": [
+     {
+      "name": "Loma Desk Lamp, Sage",
+      "quantity": 1
+     }
+    ],
+    "total": "USD $73.61",
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}}, {{stateName}} {{zip}}"
+   }
+  },
+  {
+   "text": "Loma Lighting › Information › Shipping › Payment\nContact {{email}} Change\nShip to {{address}}, {{city}} {{state}} {{zip}}, United States Change\nShipping method\nStandard, 4 to 6 days $8.50\nExpress, 1 to 2 days $22.50\nContinue to payment\nLoma Desk Lamp, Sage × 1 $68.00\nSubtotal $68.00\nShipping $8.50\nEstimated taxes $5.61\nTotal USD $82.11\n\nForm:\nStandard, 4 to 6 days $8.50: ticked\nExpress, 1 to 2 days $22.50: not ticked",
+   "read": {
+    "items": [
+     {
+      "name": "Loma Desk Lamp, Sage",
+      "quantity": 1
+     }
+    ],
+    "total": "USD $82.11",
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}} {{state}} {{zip}}, United States"
+   }
+  },
+  {
+   "text": "Loma Lighting › Information › Shipping › Payment\nContact {{email}} Change\nShip to {{address}}, {{city}} {{state}} {{zip}}, United States Change\nPayment\nAll transactions are secure and encrypted.\nCard number\nExpiration date\nSecurity code\nPay now\nLoma Desk Lamp, Sage × 1 $68.00\nSubtotal $68.00\nShipping $8.50\nEstimated taxes $5.61\nTotal USD $82.11\nCard number\nExpiration date (MM / YY)\nSecurity code",
+   "read": {
+    "items": [
+     {
+      "name": "Loma Desk Lamp, Sage",
+      "quantity": 1
+     }
+    ],
+    "total": "USD $82.11",
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}} {{state}} {{zip}}, United States"
+   }
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/checkout/look-over"
+  },
+  "card": [
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/card"
+   }
+  ],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/bag"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/details"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Put in my bag\"i]",
+    "internal:text=\"Put in my bag\"s"
+   ],
+   "label": "Put in my bag"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Check out\"i]",
+    "internal:text=\"Check out\"s"
+   ],
+   "label": "Check out"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue as guest\"i]",
+    "internal:text=\"Continue as guest\"s"
+   ],
+   "label": "Continue as guest"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Your full name\"i]"
+     ],
+     "label": "",
+     "from": "name"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email for the receipt\"i]"
+     ],
+     "label": "",
+     "from": "email"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"House number and street\"i]"
+     ],
+     "label": "",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Town or city\"i]"
+     ],
+     "label": "",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:role=combobox",
+      "internal:text=\"State Arizona California Colorado Florida Georgia Illinois Massachusetts New Yor\"s"
+     ],
+     "label": "State Arizona California Colorado Florida Georgia Illinois Massachusetts New Yor",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"ZIP\"i]"
+     ],
+     "label": "",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Next: payment\"i]",
+    "internal:text=\"Next: payment\"s"
+   ],
+   "label": "Next: payment"
+  },
+  {
+   "do": "card",
+   "pageText": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nPayment\nNext: look it over\nNothing is charged yet.\n\nForm:\nLong number on the card: \n3 digits on the back: ",
+   "fields": [
+    {
+     "kind": "number",
+     "selectors": [
+      "internal:role=textbox[name=\"Long number on the card\"i]"
+     ],
+     "label": ""
+    },
+    {
+     "kind": "exp",
+     "selectors": [
+      "internal:role=textbox[name=\"Expiry MM/YY\"i]"
+     ],
+     "label": ""
+    },
+    {
+     "kind": "cvc",
+     "selectors": [
+      "internal:role=textbox[name=\"digits on the back\"i]"
+     ],
+     "label": ""
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Next: look it over\"i]",
+    "internal:text=\"Next: look it over\"s"
+   ],
+   "label": "Next: look it over"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=checkbox[name=\"I accept the terms of sale\"i]",
+    "internal:text=\"I accept the terms of sale\"s"
+   ],
+   "label": "I accept the terms of sale",
+   "checked": true
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Buy for $\"i]",
+    "internal:text=\"Buy for $40.10\"s"
+   ],
+   "label": "Buy for $40.10"
+  }
+ ],
+ "pages": [
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 0 Where's my order?\nRidgeline Espresso Beans, 1 kg\nCocoa, dried fig, orange peel. Roasted on Tuesdays.\n$31.50\nPut in my bag\nRidgeline Espresso Beans, 250 g, $10.50\nRidgeline Decaf Beans, 1 kg, $33.50\n\nForm:\ngrind: Whole bean",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nYour bag\nRidgeline Espresso Beans, 1 kg: 1 take one out\n1 × Ridgeline Espresso Beans, 1 kg $31.50\nCoffee $31.50\nPostage $6.00\nTax $2.60\nYou pay $40.10\nCheck out",
+   "read": {
+    "items": [
+     {
+      "name": "Ridgeline Espresso Beans, 1 kg",
+      "quantity": 1
+     }
+    ],
+    "total": "$40.10",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nHello\nI have an account\nSign in\nI'm new here\nNo account needed. You can make one later.\nContinue as guest\n\nForm:\nEmail: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nYour details\nNext: payment\n\nForm:\nYour full name: {{name}}\nEmail for the receipt: {{email}}\nHouse number and street: {{address}}\nTown or city: {{city}}\nf5: {{stateName}}\nZIP: {{zip}}",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}}, {{stateName}} {{zip}}"
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nPayment\nNext: look it over\nNothing is charged yet.\n\nForm:\nLong number on the card: \n3 digits on the back: ",
+   "read": {
+    "items": [
+     {
+      "name": "Espresso Decaf Bag",
+      "quantity": 1
+     }
+    ],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nPayment\nNext: look it over\nNothing is charged yet.",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nLook it over\n1 × Ridgeline Espresso Beans, 1 kg $31.50\nCoffee $31.50\nPostage $6.00\nTax $2.60\nYou pay $40.10\nTo {{name}}\n{{address}}\n{{city}}\n{{state}}, {{zip}}\nI accept the terms of sale\nBuy for $40.10\n\nForm:\nI accept the terms of sale: not ticked",
+   "read": {
+    "items": [
+     {
+      "name": "Ridgeline Espresso Beans, 1 kg",
+      "quantity": 1
+     }
+    ],
+    "total": "$40.10",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{state}}, {{zip}}"
+   }
+  },
+  {
+   "text": "RIDGELINE\nEspresso Decaf Bag · 1 Where's my order?\nLook it over\n1 × Ridgeline Espresso Beans, 1 kg $31.50\nCoffee $31.50\nPostage $6.00\nTax $2.60\nYou pay $40.10\nTo {{name}}\n{{address}}\n{{city}}\n{{state}}, {{zip}}\nI accept the terms of sale\nBuy for $40.10\n\nForm:\nI accept the terms of sale: ticked",
+   "read": {
+    "items": [
+     {
+      "name": "Ridgeline Espresso Beans, 1 kg",
+      "quantity": 1
+     }
+    ],
+    "total": "$40.10",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{state}}, {{zip}}"
+   }
+  }
+ ]
+}

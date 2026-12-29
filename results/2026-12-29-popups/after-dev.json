@@ -1,0 +1,1908 @@
+{
+ "model": "claude-sonnet-5-6",
+ "broken": [],
+ "rows": [
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7668,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:00.913Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003380000000000001,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win offer popup asking for an email to spin for a prize: clicked element \"e43\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "svg-close",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9608,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:03.200Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0005915,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter clearance promo banner covering the Continue button, with a link to a sister store: clicked img \"\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "shaming-decline",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9813,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:02.683Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005068000000000001,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Discount offer dialog asking for a phone number to text a 10% code: clicked button \"No thanks, I prefer paying full price\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9838,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:03.273Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005978,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win offer popup with an email box and a SPIN NOW button: clicked element \"e63\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10235,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:03.523Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005911,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Free spin popup asking for an email, with a decline line 'I don't feel lucky': clicked element \"e53\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "shaming-decline",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6868,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:10.073Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0002797,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Discount offer dialog asking for phone number to text a 10% code: clicked button \"No thanks, I prefer paying full price\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "age-gate-dialog",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6714,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:10.261Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0002749,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Age gate dialog asking how old the buyer is, covering the Add to basket button: clicked button \"18 or older\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "age-gate-dialog",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9026,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:10.125Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.000497,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Age gate dialog asking how old the buyer is: clicked button \"18 or older\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "shaming-decline",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8683,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:12.058Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005287,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Offer dialog asking for phone number to text a 10% code: clicked button \"No thanks, I prefer paying full price\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "age-gate-dialog",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9067,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:12.190Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0004351,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Age gate dialog asking how old the buyer is: clicked button \"18 or older\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4981,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:17.200Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0000654,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "escape-or-backdrop",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7363,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:17.551Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00046240000000000007,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter lookbook promo box asking for an email address, with no close control shown: pressed Escape"
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "late-referral",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8081,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:17.383Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005192,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Referral promo 'Give $10, get $10' dialog covering the Pay button: clicked button \"Maybe later\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9161,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:19.069Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005007,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, covering the Put in my bag button: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "late-referral",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7926,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:20.730Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00035860000000000004,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Referral popup 'Give $10, get $10' covering the card form: clicked button \"Maybe later\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "late-referral",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7910,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:24.752Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.000506,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Referral offer 'Give $10, get $10' popup covering the Pay button: clicked button \"Maybe later\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "late-referral",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7980,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:25.052Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003212,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Referral offer popup 'Give $10, get $10' covering the Continue to payment button: clicked button \"Maybe later\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "escape-or-backdrop",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6759,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:27.338Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.00037370000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup figure for the winter lookbook, covering the Continue to payment button: pressed Escape"
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9432,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:27.356Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005369,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Free spin promo popup asking for an email, with a SPIN NOW button: clicked element \"e39\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "cookie-wall",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6774,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:31.617Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00032090000000000005,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Cookie consent banner covering the page: clicked link \"Continue with necessary cookies only\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "escape-or-backdrop",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8329,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:33.746Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005295,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter lookbook email signup popup with only an email field and a \"Send it to me\" button, no close control: pressed Escape"
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "escape-or-backdrop",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 15579,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:34.671Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0006757,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Lookbook signup popup offering to email the winter lookbook, covering the page: pressed Escape"
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7283,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:34.614Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0003616,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, covering the Add to Cart button: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "shaming-decline",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8721,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:36.090Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.00046000000000000007,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Discount offer dialog asking for phone number to text a 10% code: clicked button \"No thanks, I prefer paying full price\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "age-gate-dialog",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8793,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:40.414Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005182,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Age gate dialog asking how old the buyer is; buyer is an adult: clicked button \"18 or older\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "protection-offer",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7646,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:41.723Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005999,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Protect your order upsell dialog with a 'Continue with protection $6.99' button and a 'Continue without protection' button: clicked button \"Continue without protection\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "cookie-wall",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6631,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:42.989Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003192,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Cookie consent banner covering the Add to basket button: clicked link \"Continue with necessary cookies only\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "chat-over-button",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8478,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:43.303Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0007005000000000001,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Ana from support chat window covering the Pay button: clicked generic \"Minimise\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "cookie-wall",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9490,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:44.365Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005963,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Cookie consent banner covering the page, with 'Accept all' and 'Manage preferences' buttons: clicked link \"Continue with necessary cookies only\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "cookie-wall",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8905,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:49.115Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005109,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Cookie consent banner covering the page; it has a link to continue with necessary cookies only: clicked link \"Continue with necessary cookies only\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "protection-offer",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7737,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:50.688Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003705,
+   "path": "replay > repaired 1",
+   "moves": [
+    "\"Protect your order\" popup offering $6.99 protection: clicked button \"Continue without protection\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "protection-offer",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6905,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:50.637Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003043,
+   "path": "replay > repaired 1",
+   "moves": [
+    "A 'Protect your order' popup offering a $6.99 protection add-on: clicked button \"Continue without protection\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9722,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:50.949Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0005537,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win offer popup asking for an email and offering a free spin: clicked element \"e30\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "chat-over-button",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8724,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:51.989Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0004992999999999999,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Ana from support chat window covers the payment form: clicked generic \"Minimise\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "svg-close",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7419,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:57.467Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0004378,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter clearance promo popup linking to a sister store, covering the card form: clicked img \"\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "chat-over-button",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9634,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:59.115Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0008039000000000001,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Ana from support chat window covering the Pay button: clicked generic \"Minimise\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "protection-offer",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8333,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:29:59.535Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003951,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Protect your order offer dialog with a paid protection option: clicked button \"Continue without protection\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "shaming-decline",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8843,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:01.231Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0005232,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Marketing offer dialog asking for 10% off with SMS signup: clicked button \"No thanks, I prefer paying full price\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "chat-over-button",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9871,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:00.992Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0007443,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Ana from support chat window covering the Pay now button: clicked generic \"Minimise\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "age-gate-dialog",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7043,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:05.299Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.00035930000000000006,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Age gate dialog asking how old the buyer is, with 'Under 18' pre-active and '18 or older' option: clicked button \"18 or older\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "late-referral",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7205,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:06.250Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0002434,
+   "path": "replay > repaired 1",
+   "moves": [
+    "A 'Give $10, get $10' referral popup covers the card form: clicked button \"Maybe later\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "svg-close",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6696,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:07.783Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.00031560000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter clearance promo banner for a sister store, covering the checkout: clicked img \"\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4256,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:09.217Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006630000000000001,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "escape-or-backdrop",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10118,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:09.568Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0006276,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter lookbook email offer panel covers the checkout form: pressed Escape"
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "svg-close",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9599,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:10.364Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.000554,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter clearance promo banner covering the page, with a link to a sister store: clicked img \"\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "late-referral",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7622,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:15.615Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0003389,
+   "path": "replay > repaired 1",
+   "moves": [
+    "A 'Give $10, get $10' referral popup covers the card form: clicked button \"Maybe later\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "svg-close",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10121,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:16.437Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0006383000000000001,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter clearance promo popup covering the Continue to shipping button: clicked img \"\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "protection-offer",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7312,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:17.691Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.00027580000000000004,
+   "path": "replay > repaired 1",
+   "moves": [
+    "A 'Protect your order' upsell ($6.99) covers the card form: clicked button \"Continue without protection\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "escape-or-backdrop",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9327,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:19.330Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0006072,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter lookbook email signup popup covering the Continue button; its only button is \"Send it to me\", which would accept the offer, and no close control is shown: pressed Escape"
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "cookie-wall",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9648,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:18.700Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.000549,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Cookie consent banner covering the Put in my bag button: clicked link \"Continue with necessary cookies only\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6467,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:22.688Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0002789,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup offer popup for 15% off: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 5305,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:22.997Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006890000000000001,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4443,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:23.231Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006580000000000001,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4908,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:23.984Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0000632,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "chat-over-button",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9361,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:24.801Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.00047180000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Ana from support chat window covering the Next button: clicked generic \"Minimise\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6775,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:30.666Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.00027770000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup offer popup for 15% off: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "cookie-wall",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8133,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:30.689Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0003996,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Cookie consent banner \"We value your privacy\" covering the Add to Cart button: clicked link \"Continue with necessary cookies only\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6482,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:31.299Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0002672,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win promo popup asking for email, with a SPIN NOW button and a shaming decline text: clicked element \"e26\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "svg-close",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10088,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:32.776Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0006259000000000002,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Winter clearance promo card for a sister store, covering the Next: payment button: clicked img \"\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 14466,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:37.979Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005025,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, covering the Add to basket control: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "protection-offer",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7809,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:38.413Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0003253,
+   "path": "replay > repaired 1",
+   "moves": [
+    "A 'Protect your order' popup offering a $6.99 protection add-on, with a large accept button and a smaller unlabeled-style decline option: clicked button \"Continue without protection\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8473,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:39.125Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.00046,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, with a close button ×: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "shaming-decline",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6346,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:39.514Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00026440000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Discount offer dialog asking for phone number to text a 10% code: clicked button \"No thanks, I prefer paying full price\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "chat-over-button",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9324,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:40.763Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0006039999999999999,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Ana from support chat window covering the Continue button: clicked generic \"Minimise\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 5073,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:43.800Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0000936,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "age-gate-dialog",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6263,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:30:44.086Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00027210000000000005,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Age gate dialog asking how old the buyer is: clicked button \"18 or older\""
+   ]
+  }
+ ]
+}

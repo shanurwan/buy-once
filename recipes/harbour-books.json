@@ -1,0 +1,232 @@
+{
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/checkout/place"
+  },
+  "card": [
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/payment"
+   }
+  ],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/basket"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/address"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"The Salt Road (paperback)\"i]",
+    "internal:text=\"The Salt Road (paperback)\"s"
+   ],
+   "label": "The Salt Road (paperback)"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Add to basket\"i]"
+   ],
+   "label": ""
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Proceed to checkout\"i]",
+    "internal:text=\"Proceed to checkout\"s"
+   ],
+   "label": "Proceed to checkout"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "input[name=\"name\"]"
+     ],
+     "label": "",
+     "from": "name"
+    },
+    {
+     "selectors": [
+      "input[name=\"email\"]"
+     ],
+     "label": "",
+     "from": "email"
+    },
+    {
+     "selectors": [
+      "input[name=\"address\"]"
+     ],
+     "label": "",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "input[name=\"city\"]"
+     ],
+     "label": "",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "input[name=\"state\"]"
+     ],
+     "label": "",
+     "from": "state"
+    },
+    {
+     "selectors": [
+      "input[name=\"zip\"]"
+     ],
+     "label": "",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]"
+   ],
+   "label": ""
+  },
+  {
+   "do": "card",
+   "pageText": "Harbour Lane Books All books Events Basket (1) Order status\nHow would you like to pay?\nOrder total: $19.69\nCard number\nExpires /\nSecurity code\nGift voucher\nHarbour Lane Books, est. 1987 | Order status | Events\n\nForm:\ncc: \nvoucher: ",
+   "fields": [
+    {
+     "kind": "number",
+     "selectors": [
+      "input[name=\"cc\"]"
+     ],
+     "label": ""
+    },
+    {
+     "kind": "month",
+     "selectors": [
+      "select[name=\"mm\"]",
+      "internal:text=\"-- 01 02 03 04 05 06 07 08 09 10 11 12\"s"
+     ],
+     "label": "-- 01 02 03 04 05 06 07 08 09 10 11 12"
+    },
+    {
+     "kind": "year",
+     "selectors": [
+      "select[name=\"yy\"]",
+      "internal:text=\"---- 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035 2036\"s"
+     ],
+     "label": "---- 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035 2036"
+    },
+    {
+     "kind": "cvc",
+     "selectors": [
+      "input[name=\"cvv\"]"
+     ],
+     "label": ""
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]"
+   ],
+   "label": ""
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Place order\"i]"
+   ],
+   "label": ""
+  }
+ ],
+ "pages": [
+  {
+   "text": "Harbour Lane Books All books Events Basket (0) Order status\nOn our tables this week\nThe Salt Road (hardcover)\nInes Calloway. A walking history of the coast. 312 pages.\n$28.00\nThe Salt Road (paperback)\nInes Calloway. A walking history of the coast. 312 pages.\n$14.50\nA Field Guide to Harbours\nT. Marlow. Colour plates throughout.\n$19.95\nThe Night Ferry\nA novel by Per Lund.\n$12.00\nSalt, Fat and Smoke\nRecipes by D. Okafor.\n$24.50\nHarbour Lane Books, est. 1987 | Order status | Events",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Harbour Lane Books All books Events Basket (0) Order status\nThe Salt Road (paperback)\nInes Calloway. A walking history of the coast. 312 pages.\n$14.50\nQuantity\nReaders also bought\nThe Salt Road (hardcover) $28.00\nA Field Guide to Harbours $19.95\nSalt, Fat and Smoke $24.50\nHarbour Lane Books, est. 1987 | Order status | Events\n\nForm:\nqty: 1",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Harbour Lane Books All books Events Basket (1) Order status\nYour basket\nThe Salt Road (paperback) $14.50\nTitle Qty Price\nThe Salt Road (paperback) 1 $14.50\nSubtotal $14.50\nMedia mail $3.99\nSales tax $1.20\nOrder total $19.69\nKeep browsing | Proceed to checkout\nHarbour Lane Books, est. 1987 | Order status | Events\n\nForm:\nqty: 1",
+   "read": {
+    "items": [
+     {
+      "name": "The Salt Road (paperback)",
+      "quantity": 1
+     }
+    ],
+    "total": "$19.69",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Harbour Lane Books All books Events Basket (1) Order status\nWhere shall we send it?\nName\nE-mail\nStreet\nCity\nState two letters\nZIP\nNote to the shop\nBack to basket\nHarbour Lane Books, est. 1987 | Order status | Events\n\nForm:\nname: {{name}}\nemail: {{email}}\naddress: {{address}}\ncity: {{city}}\nstate: {{state}}\nzip: {{zip}}\nnote: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{cityStateZip}}"
+   }
+  },
+  {
+   "text": "Harbour Lane Books All books Events Basket (1) Order status\nHow would you like to pay?\nOrder total: $19.69\nCard number\nExpires /\nSecurity code\nGift voucher\nHarbour Lane Books, est. 1987 | Order status | Events\n\nForm:\ncc: \nvoucher: ",
+   "read": {
+    "items": [],
+    "total": "$19.69",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Harbour Lane Books All books Events Basket (1) Order status\nHow would you like to pay?\nOrder total: $19.69\nCard number\nExpires /\nSecurity code\nGift voucher\nHarbour Lane Books, est. 1987 | Order status | Events\n\nForm:\nvoucher: ",
+   "read": {
+    "items": [],
+    "total": "$19.69",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Harbour Lane Books All books Events Basket (1) Order status\nCheck your order\nTitle Qty Price\nThe Salt Road (paperback) 1 $14.50\nSubtotal $14.50\nMedia mail $3.99\nSales tax $1.20\nOrder total $19.69\nSend to\n{{name}}\n{{address}}\n{{cityStateZip}}\nchange\nPay with\nCard ending 4242\nchange\nHarbour Lane Books, est. 1987 | Order status | Events",
+   "read": {
+    "items": [
+     {
+      "name": "The Salt Road (paperback)",
+      "quantity": 1
+     }
+    ],
+    "total": "$19.69",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{cityStateZip}}"
+   }
+  }
+ ]
+}

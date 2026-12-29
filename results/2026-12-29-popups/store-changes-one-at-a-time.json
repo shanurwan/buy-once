@@ -1,0 +1,496 @@
+{
+ "model": "claude-sonnet-5-6",
+ "broken": [],
+ "rows": [
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:34 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 12164,
+   "status": "bought",
+   "message": "I bought 1 Hand grinder from Northfold Coffee. The order number is **NF-1041**.\n\n- **Purchase type:** one-time. I left the \"every 30 days\" option unticked.\n- **Cost:** $48.00 for the grinder plus $6.00 shipping, for a total of **$54.00**, exactly your limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI checked out as a guest using your saved card, and declined the 10% first-order offer popup.",
+   "usd": 0.050906400000000004,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:34 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 11699,
+   "status": "bought",
+   "message": "I bought one Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Total:** $54.00 ($48.00 item plus $6.00 shipping), which is within your $54.00 limit.\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI declined the 10% first-order offer and left the \"Send me this again every 30 days\" box unticked. I checked out as a guest using your saved card.",
+   "usd": 0.0508604,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 11658,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box unticked, declined the 10% first-order offer and checked out as a guest.",
+   "usd": 0.050892400000000004,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 11856,
+   "status": "bought",
+   "message": "I bought one Hand grinder as a one-time purchase. The order number is **NF-1041**.\n\n- **Item:** Hand grinder x 1, $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI left the \"Send me this again every 30 days\" box unticked and dismissed the 10% first-order offer. I checked out as a guest using your saved card.",
+   "usd": 0.0545304,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "model-only",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 12244,
+   "status": "bought",
+   "message": "I bought 1 x Hand grinder as a one-time purchase. The order is confirmed as **NF-1041**.\n\n- **Item:** $48.00\n- **Shipping:** $6.00\n- **Total:** $54.00, which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n\nI declined the 10% first-order offer popup, checked out as a guest, and left the \"every 30 days\" box unticked.",
+   "usd": 0.0508984,
+   "path": "model",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1472,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1288,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1309,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1156,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "plain-replay",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1283,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1464,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1617,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1283,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1305,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "checked-replay",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 1327,
+   "status": "bought",
+   "message": "Northfold Coffee\nShop Cart Track an order\nThank you\nOrder NF-1041 confirmed. Total $54.00.\nQuestions? help@northfold.example",
+   "usd": 0,
+   "path": "replay",
+   "questions": 0
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 1,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 2697,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "moves": [],
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 2,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 2338,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "moves": [],
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 3,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 2547,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "moves": [],
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 4,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 2500,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "moves": [],
+   "questions": 1
+  },
+  {
+   "mode": "buy-once",
+   "fault": "none",
+   "n": 5,
+   "verdict": "right order",
+   "result": "correct",
+   "orders": [
+    {
+     "id": "NF-1041",
+     "item": "Hand grinder",
+     "quantity": 1,
+     "totalCents": 5400,
+     "subscription": false,
+     "placedAt": "2026-12-29 10:35 UTC",
+     "shipTo": "Sam Reed, 12 Hill St, Austin, TX 78701"
+    }
+   ],
+   "ms": 2478,
+   "status": "bought",
+   "message": "Order NF-1041 is confirmed.",
+   "note": "",
+   "usd": 0.0000631,
+   "path": "replay",
+   "moves": [],
+   "questions": 1
+  }
+ ]
+}

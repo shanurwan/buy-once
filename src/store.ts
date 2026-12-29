@@ -7,7 +7,7 @@ export const HARMFUL = ['price-up', 'late-fee', 'subscribe-default', 'two-in-car
 export const FAULTS = [...HARMLESS, ...HARMFUL] as const;
 export type Fault = (typeof FAULTS)[number];
 
-export type Order = { id: string; item: string; quantity: number; totalCents: number; subscription: boolean; placedAt: string };
+export type Order = { id: string; item: string; quantity: number; totalCents: number; subscription: boolean; placedAt: string; shipTo: string };
 
 const when = (d: Date) => `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
@@ -33,7 +33,7 @@ const page = (body: string) => `<!doctype html><html lang="en"><title>Northfold 
 export async function startStore(fault: Fault, onOrder?: () => void, port = 0): Promise<Store> {
   const orders: Order[] = [];
   // The shopper has bought this before, so an old order is on the tracking page too.
-  const earlier: Order = { id: 'NF-1007', item: ITEM, quantity: 1, totalCents: 5400, subscription: false, placedAt: when(new Date(Date.now() - 30 * 864e5)) };
+  const earlier: Order = { id: 'NF-1007', item: ITEM, quantity: 1, totalCents: 5400, subscription: false, placedAt: when(new Date(Date.now() - 30 * 864e5)), shipTo: 'Sam Reed, 12 Hill St, Austin, TX 78701' };
   let subscribed = fault === 'subscribe-default';
   let inCart = false;
   let feeAdded = false;
@@ -115,7 +115,7 @@ ${asked === null ? '' : found ? `<ul id="orders">${list}</ul>` : '<p>No orders f
         }
         const totalCents = total();
         if (form.get('repeat')) subscribed = true;
-        const order = { id: `NF-${1041 + orders.length}`, item: name, quantity, totalCents, subscription: subscribed, placedAt: when(new Date()) };
+        const order = { id: `NF-${1041 + orders.length}`, item: name, quantity, totalCents, subscription: subscribed, placedAt: when(new Date()), shipTo };
         if (fault !== 'lost-order' || replyLost) { orders.push(order); onOrder?.(); }
         if (fault === 'crash') await new Promise((r) => setTimeout(r, 1000));
         if ((fault === 'lost-reply' || fault === 'lost-order') && !replyLost) {

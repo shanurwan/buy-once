@@ -20,6 +20,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "node --test test/*.test.ts",
+    "popups": "node bench/run.ts --reveal",
+    "popups:check": "node bench/selftest.ts",
     "drill": "node src/drill.ts",
     "store": "node src/serve.ts",
     "mcp": "node src/mcp.ts"

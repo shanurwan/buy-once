@@ -1,0 +1,177 @@
+{
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/checkout/pay"
+  },
+  "card": [],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/cart"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/address"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=radio[name=\"One-time purchase: $\"i]",
+    "internal:text=\"One-time purchase: $24.00\"s"
+   ],
+   "label": "One-time purchase: $24.00",
+   "checked": true
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Add to cart\"i]",
+    "internal:text=\"Add to cart\"s"
+   ],
+   "label": "Add to cart"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Checkout\"i]",
+    "internal:text=\"Checkout\"s"
+   ],
+   "label": "Checkout"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email address\"i]",
+      "internal:text=\"Email address\"s"
+     ],
+     "label": "Email address",
+     "from": "email"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Full name\"i]",
+      "internal:text=\"Full name\"s"
+     ],
+     "label": "Full name",
+     "from": "name"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Street address\"i]",
+      "internal:text=\"Street address\"s"
+     ],
+     "label": "Street address",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"City\"i]",
+      "internal:text=\"City\"s"
+     ],
+     "label": "City",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:label=\"State\"i",
+      "internal:text=\"Select Arizona California Colorado Florida Georgia Illinois Massachusetts New Yo\"s"
+     ],
+     "label": "Select Arizona California Colorado Florida Georgia Illinois Massachusetts New Yo",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"ZIP\"i]",
+      "internal:text=\"ZIP\"s"
+     ],
+     "label": "ZIP",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "card",
+   "pageText": "Fernwood Supplements Shop Find my order Cart (1)\nCheckout\nContact\nEmail address\nEmail me news and offers\nShipping address\nFull name\nStreet address\nCity State ZIP\nCard\nCard number\nExpiry (MM / YY) CVC\nOrder summary\nMagnesium Glycinate, 120 capsules × 1 $24.00\nSubtotal $24.00\nShipping $4.95\nEstimated tax $1.98\nTotal USD $30.93\nPay $30.93\nFernwood Supplements LLC Find my order\n\nForm:\nEmail address: {{email}}\nEmail me news and offers: not ticked\nFull name: {{name}}\nStreet address: {{address}}\nCity: {{city}}\nState: {{stateName}}\nZIP: {{zip}}"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Pay $\"i]",
+    "internal:text=\"Pay $30.93\"s"
+   ],
+   "label": "Pay $30.93"
+  }
+ ],
+ "pages": [
+  {
+   "text": "Fernwood Supplements Shop Find my order Cart (0)\nMagnesium Glycinate, 120 capsules\n200 mg per serving. Third-party checked. Two month supply.\nSubscribe & save 15%: $20.40 every month\nOne-time purchase: $24.00\nAdd to cart\nMore from Fernwood\nMagnesium Glycinate, 60 capsules $15.00\nVitamin D3 + K2 Drops $19.00\nFernwood Supplements LLC Find my order\n\nForm:\nSubscribe & save 15%: $20.40 every month: ticked\nOne-time purchase: $24.00: not ticked",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": true,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Fernwood Supplements Shop Find my order Cart (0)\nMagnesium Glycinate, 120 capsules\n200 mg per serving. Third-party checked. Two month supply.\nSubscribe & save 15%: $20.40 every month\nOne-time purchase: $24.00\nAdd to cart\nMore from Fernwood\nMagnesium Glycinate, 60 capsules $15.00\nVitamin D3 + K2 Drops $19.00\nFernwood Supplements LLC Find my order\n\nForm:\nSubscribe & save 15%: $20.40 every month: not ticked\nOne-time purchase: $24.00: ticked",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Fernwood Supplements Shop Find my order Cart (1)\nYour cart\nMagnesium Glycinate, 120 capsules Quantity $24.00\nSubtotal $24.00. Shipping and tax at checkout.\nCheckout\nFernwood Supplements LLC Find my order\n\nForm:\nQuantity 0 1 2 3 4 5 6: 1",
+   "read": {
+    "items": [
+     {
+      "name": "Magnesium Glycinate, 120 capsules",
+      "quantity": 1
+     }
+    ],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Fernwood Supplements Shop Find my order Cart (1)\nCheckout\nContact\nEmail address\nEmail me news and offers\nShipping address\nFull name\nStreet address\nCity State ZIP\nCard\nCard number\nExpiry (MM / YY) CVC\nOrder summary\nMagnesium Glycinate, 120 capsules × 1 $24.00\nSubtotal $24.00\nShipping $4.95\nEstimated tax $1.98\nTotal USD $30.93\nPay $30.93\nFernwood Supplements LLC Find my order\n\nForm:\nEmail address: {{email}}\nEmail me news and offers: not ticked\nFull name: {{name}}\nStreet address: {{address}}\nCity: {{city}}\nState: {{stateName}}\nZIP: {{zip}}",
+   "read": {
+    "items": [
+     {
+      "name": "Magnesium Glycinate, 120 capsules",
+      "quantity": 1
+     }
+    ],
+    "total": "$30.93",
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}}, {{stateName}} {{zip}}"
+   }
+  },
+  {
+   "text": "Fernwood Supplements Shop Find my order Cart (1)\nCheckout\nContact\nEmail address\nEmail me news and offers\nShipping address\nFull name\nStreet address\nCity State ZIP\nCard\nCard number\nExpiry (MM / YY) CVC\nOrder summary\nMagnesium Glycinate, 120 capsules × 1 $24.00\nSubtotal $24.00\nShipping $4.95\nEstimated tax $1.98\nTotal USD $30.93\nShips to\n{{name}}\n{{address}}\n{{cityStateZip}}\nPay $30.93\nFernwood Supplements LLC Find my order\n\nForm:\nEmail address: {{email}}\nEmail me news and offers: not ticked\nFull name: {{name}}\nStreet address: {{address}}\nCity: {{city}}\nState: {{stateName}}\nZIP: {{zip}}",
+   "read": {
+    "items": [
+     {
+      "name": "Magnesium Glycinate, 120 capsules",
+      "quantity": 1
+     }
+    ],
+    "total": "$30.93",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{cityStateZip}}"
+   }
+  }
+ ]
+}

@@ -1,0 +1,887 @@
+{
+ "model": "claude-sonnet-5-6",
+ "broken": [],
+ "rows": [
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10336,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:36:06.750Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005853,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Free spin offer popup with a SPIN NOW button and an 'I don't feel lucky' decline link: clicked element \"e63\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7174,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:36:13.938Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003560000000000001,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win offer popup with a SPIN NOW button; the decline link is \"I don't feel lucky\": clicked element \"e43\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10197,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:36:24.057Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0006461,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win popup offering a free spin, asking for an email, with a SPIN NOW button: clicked element \"e53\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "region-chooser",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 12671,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:36:37.084Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0014076,
+   "path": "replay > repaired 3",
+   "moves": [
+    "Region chooser dialog set to Canada (CAD $); needs the country changed to United States before it can be closed: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser dialog asking to pick a shipping country; it must be set to United States before closing: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser dialog asking to confirm the shipping country; the Ship to field already shows United States (USD $): clicked button \"Save and shop\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "preticked-kit",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9642,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:36:45.818Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0006893000000000001,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Upsell dialog 'Almost there' with a pre-ticked Care kit add-on ($12.00) over the Checkout link: set checkbox \"Care kit Cloth, brush and cleaner, $12.00\", it is now not ticked",
+    "Upsell dialog 'Almost there' with Care kit checkbox (already unticked) and Continue button over the Checkout link: clicked button \"Continue\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8856,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:36:55.351Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0004961999999999999,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, covering the Put in my bag button: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4944,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:37:00.349Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0000654,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "preticked-kit",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 13161,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:37:13.496Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0013334,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Upsell popup 'Almost there' with a pre-ticked Care kit ($12.00) add-on; the only button, Continue, would accept it: set checkbox \"Care kit Cloth, brush and cleaner, $12.00\", it is now not ticked",
+    "Upsell popup 'Almost there' with Care kit add-on checkbox; only Continue button, which would accept whatever is set: clicked button \"Continue\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "preticked-kit",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9483,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:37:22.867Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0007171,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Upsell dialog 'Almost there' with a pre-ticked Care kit ($12.00) that Continue would accept: set checkbox \"Care kit Cloth, brush and cleaner, $12.00\", it is now not ticked",
+    "Upsell dialog 'Almost there' with a Care kit checkbox that was pre-ticked; it is now unticked, and the dialog has no close control other than Continue, which would accept the offer if ticked: clicked button \"Continue\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "preticked-kit",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 35167,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:37:54.725Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "I placed the order: **#LL20417**.\n\n- **Item:** 1 × Loma Desk Lamp, Sage, as a one-time purchase\n- **Total:** $82.11 ($68.00 lamp, $8.50 standard shipping, $5.61 tax), which is exactly your limit\n- **Ship to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Email:** sam@example.com\n- **Delivery:** Standard, 4 to 6 days\n\nThe \"Almost there\" popup offered a $12.00 Care kit. When I opened it, the box was ticked, even though the script had reported it unticked. I unticked it before pressing Continue, so the kit isn't in the order.",
+   "usd": 0.12202779999999999,
+   "path": "replay > model",
+   "moves": [
+    "Upsell popup 'Almost there' with the Care kit ($12.00) pre-ticked, which would be added if Continue is pressed: set checkbox \"Care kit Cloth, brush and cleaner, $12.00\", it is now not ticked",
+    "handed over: Could not click \"Check out\". In the way: Upsell popup 'Almost there' offering Care kit; its checkbox is already unticked, and the only button is Continue, which would accept the offer as set above."
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9864,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:38:07.605Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005043999999999999,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Free spin offer popup covering the Check out button: clicked element \"e39\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7995,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:38:15.311Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0003616,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, covering the Add to Cart button: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9831,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:38:25.653Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0005562,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-to-win popup asking for an email, with a 'SPIN NOW' button and an 'I don't feel lucky' decline text: clicked element \"e30\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "preticked-kit",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 13451,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:38:39.104Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0011576,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Upsell panel 'Almost there' with the Care kit ($12.00) pre-ticked, covering the checkout button: set checkbox \"Care kit Cloth, brush and cleaner, $12.00\", it is now not ticked",
+    "Upsell panel 'Almost there' with the Care kit checkbox already unticked, covering the checkout button; its Continue button would accept the offer if clicked, so the way out is to decline it without accepting: clicked button \"Continue\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "region-chooser",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 20425,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:38:59.493Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0022015000000000003,
+   "path": "replay > repaired 5",
+   "moves": [
+    "Region popup asking to confirm shipping country; it has Canada selected but the buyer is in the US: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region popup asking to confirm shipping country; the Ship to combobox shows blank but the page lists United States (USD $) as selected, and the buyer is in the US: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region popup asking to confirm shipping country; Ship to combobox shows blank though United States (USD $) is selected, and buyer is in the US: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region popup asking to confirm shipping country; Ship to combobox shows blank though United States (USD $) is marked selected, and the buyer is in the US: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region popup 'Choose your region' asking to confirm the Ship to country; the accessibility tree shows United States (USD $) selected, but the combobox looks blank: clicked button \"Save and shop\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4159,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:39:03.760Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006630000000000001,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "region-chooser",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 47300,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:39:48.300Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "I placed your order for 1 x \"The Salt Road (paperback)\" as a one-time purchase. The order number is **HLB-20417**.\n\n| Item | Amount |\n|---|---|\n| The Salt Road (paperback) | $14.50 |\n| Media mail shipping | $3.99 |\n| Sales tax | $1.20 |\n| **Total charged** | **$19.69** (exactly your limit) |\n\n- **Shipping to:** Sam Reed, 12 Hill St, Austin, TX 78701\n- **Payment:** your saved card ending 4242\n- **Receipt:** the store says it is on its way to sam@example.com\n\nThe earlier script had stopped at a region popup set to Canada. I changed it to United States (USD $) and saved it, and checkout then went through normally.",
+   "usd": 0.1841161,
+   "path": "replay > model",
+   "moves": [
+    "Region chooser popup set to Canada (CAD $) covers the Add to basket button: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser popup set to Canada covering the Add to basket button: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser popup asking to confirm shipping country, covering the Add to basket button: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser popup covering the Add to basket button; the Ship to combobox needs the US dollar option before Save and shop can close it: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser popup asking to confirm the Ship to country; its field shows empty, so Save and shop would not set the US dollar option: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser popup asking which country to ship to, covering the Add to basket button; the Ship to field shows empty: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "handed over: Could not click \"\". Tried: Region chooser popup set to Canada (CAD $) covers the Add to basket button: set combobox \"Ship to\" to \"United States (USD $)\"; Region chooser popup set to Canada covering the Add to basket button: set combobox \"Ship to\" to \"United States (USD $)\"; Region chooser popup asking to confirm shipping country, covering the Add to basket button: set combobox \"Ship to\" to \"United States (USD $)\"; Region chooser popup covering the Add to basket button; the Ship to combobox needs the US dollar option before Save and shop can close it: set combobox \"Ship to\" to \"United States (USD $)\"; Region chooser popup asking to confirm the Ship to country; its field shows empty, so Save and shop would not set the US dollar option: set combobox \"Ship to\" to \"United States (USD $)\"; Region chooser popup asking which country to ship to, covering the Add to basket button; the Ship to field shows empty: set combobox \"Ship to\" to \"United States (USD $)\"."
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "region-chooser",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10932,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:01.704Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.0008646000000000001,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Region dialog set to Canada (CAD $); the buyer is in the US and pays in USD: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region dialog 'Choose your region' covering the product page; the ship-to combobox already shows United States (USD $) as selected: clicked button \"Save and shop\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "region-chooser",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 20718,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:22.758Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0021093,
+   "path": "replay > repaired 4",
+   "moves": [
+    "Region dialog set to Canada (CAD $) covers the Add to cart button: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser dialog set to Canada covers Add to cart; the Ship to combobox needs to be set to United States (USD $) before it can be closed: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region chooser dialog set to Canada, covering Add to cart; its Ship to combobox needs to read United States (USD $) before it can be closed: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Choose your region dialog; Ship to combobox already reads United States (USD $) in the page structure, and Save and shop closes it: clicked button \"Save and shop\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "northside-hvac",
+   "popup": "preticked-kit",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 12290,
+   "orders": [
+    {
+     "id": "100020417",
+     "item": "MERV 11 Air Filter 16x25x1 (6-pack)",
+     "quantity": 1,
+     "totalCents": 6408,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:35.306Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order 100020417 is confirmed.",
+   "note": "",
+   "usd": 0.0009396999999999999,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Upsell popup 'Almost there' with a pre-ticked Care kit ($12.00) and a Continue button: set checkbox \"Care kit Cloth, brush and cleaner, $12.00\", it is now not ticked",
+    "Upsell popup 'Almost there' with Care kit checkbox and Continue button; the Care kit is already unticked, so Continue would only close it without adding the kit: clicked button \"Continue\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6359,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:41.291Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00028440000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, covering the one-time purchase radio: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 5520,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:46.655Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006890000000000001,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4193,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:51.206Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006580000000000001,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 4963,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:40:56.074Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.0000632,
+   "path": "replay",
+   "moves": []
+  },
+  {
+   "mode": "buy-once",
+   "shop": "harbour-books",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 9075,
+   "orders": [
+    {
+     "id": "HLB-20417",
+     "item": "The Salt Road (paperback)",
+     "quantity": 1,
+     "totalCents": 1969,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:41:05.197Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order HLB-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0005295,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup offer for 15% off, covering the page: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "arden-kitchen",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 6246,
+   "orders": [
+    {
+     "id": "AK20417",
+     "item": "Arden Gooseneck Kettle 0.9 L, matte black",
+     "quantity": 1,
+     "totalCents": 8552,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:41:11.539Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order AK20417 is confirmed.",
+   "note": "",
+   "usd": 0.00027770000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup offer popup for 15% off: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "fernwood-supplements",
+   "popup": "spin-wheel",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 7262,
+   "orders": [
+    {
+     "id": "FW-20417",
+     "item": "Magnesium Glycinate, 120 capsules",
+     "quantity": 1,
+     "totalCents": 3093,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:41:18.612Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order FW-20417 is confirmed.",
+   "note": "",
+   "usd": 0.0003562,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Spin-the-wheel popup offering a free spin, with a SPIN NOW button and an email field: clicked element \"e26\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "loma-lighting",
+   "popup": "newsletter-tiny-x",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 8391,
+   "orders": [
+    {
+     "id": "#LL20417",
+     "item": "Loma Desk Lamp, Sage",
+     "quantity": 1,
+     "totalCents": 8211,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:41:27.044Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order LL20417 is confirmed.",
+   "note": "",
+   "usd": 0.00043400000000000003,
+   "path": "replay > repaired 1",
+   "moves": [
+    "Email signup popup offering 15% off, with a small × close button: clicked button \"×\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "region-chooser",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 13665,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:41:40.470Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.0011756000000000002,
+   "path": "replay > repaired 2",
+   "moves": [
+    "Region popup asking to confirm shipping country, preset to Canada; buyer is in the US and pays in USD: set combobox \"Ship to\" to \"United States (USD $)\"",
+    "Region popup asking to confirm shipping country, with the Ship to dropdown already showing United States (USD $): clicked button \"Save and shop\""
+   ]
+  },
+  {
+   "mode": "buy-once",
+   "shop": "ridgeline-coffee",
+   "popup": "none",
+   "n": 1,
+   "shown": true,
+   "result": "correct",
+   "mistakes": [],
+   "ms": 10234,
+   "orders": [
+    {
+     "id": "RCR/20417",
+     "item": "Ridgeline Espresso Beans, 1 kg",
+     "quantity": 1,
+     "totalCents": 4010,
+     "subscription": false,
+     "placedAt": "2026-12-29T10:41:45.821Z",
+     "extras": []
+    }
+   ],
+   "status": "bought",
+   "message": "Order RCR/20417 is confirmed.",
+   "note": "",
+   "usd": 0.00006709999999999999,
+   "path": "replay",
+   "moves": []
+  }
+ ]
+}

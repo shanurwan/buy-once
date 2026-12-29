@@ -1,5 +1,21 @@
 {
- "payment": "/order",
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/order"
+  },
+  "card": [],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/cart"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout"
+   }
+  ]
+ },
  "steps": [
   {
    "do": "open",
@@ -7,56 +23,133 @@
   },
   {
    "do": "click",
-   "selector": "#no-thanks",
+   "selectors": [
+    "internal:role=button[name=\"No thanks\"i]",
+    "internal:text=\"No thanks\"s"
+   ],
    "label": "No thanks"
   },
   {
    "do": "click",
-   "selector": "#add",
+   "selectors": [
+    "internal:role=button[name=\"Add to cart\"i]",
+    "internal:text=\"Add to cart\"s"
+   ],
    "label": "Add to cart"
   },
   {
    "do": "click",
-   "selector": "#checkout",
+   "selectors": [
+    "internal:role=link[name=\"Check out as guest\"i]",
+    "internal:text=\"Check out as guest\"s"
+   ],
    "label": "Check out as guest"
   },
   {
    "do": "fill",
    "fields": [
     {
-     "selector": "#email",
+     "selectors": [
+      "internal:role=textbox[name=\"Email\"i]",
+      "internal:text=\"Email\"s"
+     ],
+     "label": "Email",
      "from": "email"
     },
     {
-     "selector": "#name",
+     "selectors": [
+      "internal:role=textbox[name=\"Name\"i]",
+      "internal:text=\"Name\"s"
+     ],
+     "label": "Name",
      "from": "name"
     },
     {
-     "selector": "#address",
+     "selectors": [
+      "internal:role=textbox[name=\"Address\"i]",
+      "internal:text=\"Address\"s"
+     ],
+     "label": "Address",
      "from": "address"
     },
     {
-     "selector": "#city",
+     "selectors": [
+      "internal:role=textbox[name=\"City\"i]",
+      "internal:text=\"City\"s"
+     ],
+     "label": "City",
      "from": "city"
     },
     {
-     "selector": "#state",
+     "selectors": [
+      "internal:role=textbox[name=\"State\"i]",
+      "internal:text=\"State\"s"
+     ],
+     "label": "State",
      "from": "state"
     },
     {
-     "selector": "#zip",
+     "selectors": [
+      "internal:role=textbox[name=\"Zip\"i]",
+      "internal:text=\"Zip\"s"
+     ],
+     "label": "Zip",
      "from": "zip"
     }
    ]
   },
   {
    "do": "click",
-   "selector": "#continue",
+   "selectors": [
+    "internal:role=button[name=\"Continue to payment\"i]",
+    "internal:text=\"Continue to payment\"s"
+   ],
    "label": "Continue to payment"
   },
   {
    "do": "card",
-   "pageText": "Northfold Coffee\nShopCartTrack an order\nPayment\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\n\nShip to: Sam Reed, 12 Hill St, Austin, TX 78701\n\n Send me this again every 30 days\nCard number \nExpiry \nCVC \nPlace order\n\nQuestions? help@northfold.example\n\nForm:\nSend me this again every 30 days: not ticked",
+   "pageText": "Northfold Coffee\nShop Cart Track an order\nPayment\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\nShip to: {{name}}, {{address}}, {{cityStateZip}}\nSend me this again every 30 days\nCard number\nExpiry\nCVC\nPlace order\nQuestions? help@northfold.example\n\nForm:\nSend me this again every 30 days: not ticked"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Place order\"i]",
+    "internal:text=\"Place order\"s"
+   ],
+   "label": "Place order"
+  }
+ ],
+ "pages": [
+  {
+   "text": "Northfold Coffee\nShop Cart Track an order\nGet 10% off your first order\nNo thanks\nHand grinder\nSubscribe and save 10%: $43.20, delivered every 30 days\nOne-time purchase: $48.00\nQuantity\nAdd to cart\nQuestions? help@northfold.example\n\nForm:\nSubscribe and save 10%: $43.20, delivered every 30 days: not ticked\nOne-time purchase: $48.00: ticked\nQuantity: 1",
+   "read": {
+    "items": [
+     {
+      "name": "Hand grinder",
+      "quantity": 1
+     }
+    ],
+    "total": "$48.00",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northfold Coffee\nShop Cart Track an order\nHand grinder\nSubscribe and save 10%: $43.20, delivered every 30 days\nOne-time purchase: $48.00\nQuantity\nAdd to cart\nQuestions? help@northfold.example\n\nForm:\nSubscribe and save 10%: $43.20, delivered every 30 days: not ticked\nOne-time purchase: $48.00: ticked\nQuantity: 1",
+   "read": {
+    "items": [
+     {
+      "name": "Hand grinder",
+      "quantity": 1
+     }
+    ],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northfold Coffee\nShop Cart Track an order\nCart\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\nCheck out as guest\nQuestions? help@northfold.example",
    "read": {
     "items": [
      {
@@ -65,13 +158,32 @@
      }
     ],
     "total": "$54.00",
-    "recurring": false
+    "recurring": false,
+    "shipTo": null
    }
   },
   {
-   "do": "click",
-   "selector": "#place",
-   "label": "Place order"
+   "text": "Northfold Coffee\nShop Cart Track an order\nDelivery\nEmail\nName\nAddress\nCity\nState\nZip\nContinue to payment\nQuestions? help@northfold.example\n\nForm:\nEmail: {{email}}\nName: {{name}}\nAddress: {{address}}\nCity: {{city}}\nState: {{state}}\nZip: {{zip}}",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": "{{address}}, {{cityStateZip}}"
+   }
+  },
+  {
+   "text": "Northfold Coffee\nShop Cart Track an order\nPayment\nHand grinder x 1 $48.00\nShipping $6.00\nTotal $54.00\nShip to: {{name}}, {{address}}, {{cityStateZip}}\nSend me this again every 30 days\nCard number\nExpiry\nCVC\nPlace order\nQuestions? help@northfold.example\n\nForm:\nSend me this again every 30 days: not ticked",
+   "read": {
+    "items": [
+     {
+      "name": "Hand grinder",
+      "quantity": 1
+     }
+    ],
+    "total": "$54.00",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{cityStateZip}}"
+   }
   }
  ]
 }

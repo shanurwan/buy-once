@@ -1,0 +1,302 @@
+{
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/checkout/place"
+  },
+  "card": [
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/card"
+   }
+  ],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/cart/add"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/address"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/method"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "#product-addtocart-button",
+    "internal:text=\"Add to Cart\"s"
+   ],
+   "label": "Add to Cart"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Proceed to Checkout\"i]",
+    "internal:text=\"Proceed to Checkout\"s"
+   ],
+   "label": "Proceed to Checkout"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email address\"i]",
+      "internal:text=\"Email address\"s"
+     ],
+     "label": "Email address",
+     "from": "email"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"Continue\"s"
+   ],
+   "label": "Continue"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"First name\"i]",
+      "internal:text=\"First name\"s"
+     ],
+     "label": "First name",
+     "from": "firstName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Last name\"i]",
+      "internal:text=\"Last name\"s"
+     ],
+     "label": "Last name",
+     "from": "lastName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Street address\"i]",
+      "internal:text=\"Street address\"s"
+     ],
+     "label": "Street address",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"City\"i]",
+      "internal:text=\"City\"s"
+     ],
+     "label": "City",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:label=\"State/Province\"i",
+      "internal:text=\"Please select a region, state or province. Arizona California Colorado Florida G\"s"
+     ],
+     "label": "Please select a region, state or province. Arizona California Colorado Florida G",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Zip/Postal code\"i]",
+      "internal:text=\"Zip/Postal code\"s"
+     ],
+     "label": "Zip/Postal code",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"Continue\"s"
+   ],
+   "label": "Continue"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"Continue\"s"
+   ],
+   "label": "Continue"
+  },
+  {
+   "do": "card",
+   "pageText": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact Edit\n2. Shipping address Edit\n3. Shipping method Edit\n4. Payment information\nCard number\nExpiration date\nCard verification number\nContinue\n5. Order review\nOrders and returns · 1-800-555-0142\n\nForm:\nYear: Year\nCard verification number: ",
+   "fields": [
+    {
+     "kind": "number",
+     "selectors": [
+      "internal:role=textbox[name=\"Card number digits 1 to\"i]",
+      "internal:text=\"Card number digits 1 to 4\"s"
+     ],
+     "label": "Card number digits 1 to 4"
+    },
+    {
+     "kind": "number",
+     "selectors": [
+      "internal:role=textbox[name=\"Card number digits 5 to\"i]",
+      "internal:text=\"Card number digits 5 to 8\"s"
+     ],
+     "label": "Card number digits 5 to 8"
+    },
+    {
+     "kind": "number",
+     "selectors": [
+      "internal:role=textbox[name=\"Card number digits 9 to\"i]",
+      "internal:text=\"Card number digits 9 to 12\"s"
+     ],
+     "label": "Card number digits 9 to 12"
+    },
+    {
+     "kind": "number",
+     "selectors": [
+      "internal:role=textbox[name=\"Card number digits 13 to\"i]",
+      "internal:text=\"Card number digits 13 to 16\"s"
+     ],
+     "label": "Card number digits 13 to 16"
+    },
+    {
+     "kind": "month",
+     "selectors": [
+      "internal:label=\"Month\"i",
+      "internal:text=\"Month 01 - January 02 - February 03 - March 04 - April 05 - May 06 - June 07 - J\"s"
+     ],
+     "label": "Month 01 - January 02 - February 03 - March 04 - April 05 - May 06 - June 07 - J"
+    },
+    {
+     "kind": "year",
+     "selectors": [
+      "internal:label=\"Year\"i",
+      "internal:text=\"Year 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035 2036\"s"
+     ],
+     "label": "Year 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035 2036"
+    },
+    {
+     "kind": "cvc",
+     "selectors": [
+      "internal:role=textbox[name=\"Card verification number\"i]",
+      "internal:text=\"Card verification number\"s"
+     ],
+     "label": "Card verification number"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"Continue\"s"
+   ],
+   "label": "Continue"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Place Order\"i]",
+    "internal:text=\"Place Order\"s"
+   ],
+   "label": "Place Order"
+  }
+ ],
+ "pages": [
+  {
+   "text": "Northside HVAC Supply Filters My cart: 0\nMERV 11 Air Filter 16x25x1 (6-pack)\nSKU M11-16251-6\nPleated, electrostatic. Actual size 15.5 x 24.5 x 0.75 in.\n$52.50\nQty\nAdd an installation visit (+$49.00)\nAdd to Cart\nOther sizes and ratings\nMERV 11 Air Filter 16x25x1 (single) $11.99 Add to Cart\nMERV 13 Air Filter 16x25x1 (6-pack) $69.00 Add to Cart\nMERV 11 Air Filter 20x20x1 (6-pack) $54.50 Add to Cart\nOrders and returns · 1-800-555-0142\n\nForm:\nQty: 1\nAdd an installation visit (+$49.00): not ticked",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nShopping Cart\nMERV 11 Air Filter 16x25x1 (6-pack) $52.50 Update Cart $52.50\nSubtotal: $52.50\nProceed to Checkout\nOrders and returns · 1-800-555-0142\n\nForm:\nQty: 1",
+   "read": {
+    "items": [
+     {
+      "name": "MERV 11 Air Filter 16x25x1 (6-pack)",
+      "quantity": 1
+     }
+    ],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact\nEmail address\nContinue\n2. Shipping address\n3. Shipping method\n4. Payment information\n5. Order review\nOrders and returns · 1-800-555-0142\n\nForm:\nEmail address: {{email}}",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact Edit\n2. Shipping address\nFirst name\nLast name\nStreet address\nCity\nState/Province\nZip/Postal code\nContinue\n3. Shipping method\n4. Payment information\n5. Order review\nOrders and returns · 1-800-555-0142\n\nForm:\nFirst name: {{firstName}}\nLast name: {{lastName}}\nStreet address: {{address}}\nCity: {{city}}\nState/Province: {{stateName}}\nZip/Postal code: {{zip}}",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{stateName}} {{zip}}"
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact Edit\n2. Shipping address Edit\n3. Shipping method\nGround $7.25\nTwo-day air $21.25\nContinue\n4. Payment information\n5. Order review\nOrders and returns · 1-800-555-0142\n\nForm:\nGround $7.25: ticked\nTwo-day air $21.25: not ticked",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact Edit\n2. Shipping address Edit\n3. Shipping method Edit\n4. Payment information\nCard number\nExpiration date\nCard verification number\nContinue\n5. Order review\nOrders and returns · 1-800-555-0142\n\nForm:\nYear: Year\nCard verification number: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact Edit\n2. Shipping address Edit\n3. Shipping method Edit\n4. Payment information\nCard number\nExpiration date\nCard verification number\nContinue\n5. Order review\nOrders and returns · 1-800-555-0142",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Northside HVAC Supply Filters My cart: 1\nCheckout\n1. Contact Edit\n2. Shipping address Edit\n3. Shipping method Edit\n4. Payment information Edit\n5. Order review\nMERV 11 Air Filter 16x25x1 (6-pack) Qty 1 $52.50\nCart Subtotal $52.50\nShipping & Handling $7.25\nTax $4.33\nBalance due $64.08\nShip To: {{name}}\n{{address}}\n{{city}}, {{state}}, {{zip}}\nUnited States\nPlace Order\nOrders and returns · 1-800-555-0142",
+   "read": {
+    "items": [
+     {
+      "name": "MERV 11 Air Filter 16x25x1 (6-pack)",
+      "quantity": 1
+     }
+    ],
+    "total": "$64.08",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{state}}, {{zip}}, United States"
+   }
+  }
+ ]
+}

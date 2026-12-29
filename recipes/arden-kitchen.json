@@ -1,0 +1,180 @@
+{
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/api/pay"
+  },
+  "card": [
+   {
+    "host": "127.0.0.1",
+    "path": "/hold"
+   }
+  ],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/api/basket"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/api/delivery"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Add to basket\"i]",
+    "internal:text=\"Add to basket\"s"
+   ],
+   "label": "Add to basket"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Go to checkout\"i]",
+    "internal:text=\"Go to checkout\"s"
+   ],
+   "label": "Go to checkout"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"First name\"i]",
+      "internal:text=\"First name\"s"
+     ],
+     "label": "First name",
+     "from": "firstName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Last name\"i]",
+      "internal:text=\"Last name\"s"
+     ],
+     "label": "Last name",
+     "from": "lastName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email\"i]",
+      "internal:text=\"Email\"s"
+     ],
+     "label": "Email",
+     "from": "email"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Address\"i]",
+      "internal:text=\"Address\"s"
+     ],
+     "label": "Address",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"City\"i]",
+      "internal:text=\"City\"s"
+     ],
+     "label": "City",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:label=\"State\"i",
+      "internal:text=\"Select state Arizona California Colorado Florida Georgia Illinois Massachusetts \"s"
+     ],
+     "label": "Select state Arizona California Colorado Florida Georgia Illinois Massachusetts ",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"ZIP code\"i]",
+      "internal:text=\"ZIP code\"s"
+     ],
+     "label": "ZIP code",
+     "from": "zip"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue to payment\"i]",
+    "internal:text=\"Continue to payment\"s"
+   ],
+   "label": "Continue to payment"
+  },
+  {
+   "do": "card",
+   "pageText": "Arden Kitchen Shop Track an order Basket (1)\nPayment\nPay $85.52\nArden Gooseneck Kettle 0.9 L, matte black × 1 $79.00\nItems $79.00\nShipping Free\nTax $6.52\nAmount due $85.52\nDelivering to\n{{name}}\n{{address}}\n{{city}}\n{{state}} {{zip}}\nEdit\nArden Kitchen Co. Free returns for 30 days.\nCard number\nExpiration date (MM / YY) Security code"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Pay $\"i]",
+    "internal:text=\"Pay $85.52\"s"
+   ],
+   "label": "Pay $85.52"
+  }
+ ],
+ "pages": [
+  {
+   "text": "Arden Kitchen Shop Track an order Basket (0)\nArden Gooseneck Kettle 0.9 L, matte black\nPour-over kettle with a counterbalanced handle and a 0.9 litre body.\n$79.00\nFree shipping. In stock.\nAdd to basket\nPairs well with\nArden Gooseneck Kettle 1.2 L, matte black\n$89.00 Add\nArden Ceramic Dripper\n$26.00 Add\nArden Brew Scale\n$54.00 Add\nArden Kitchen Co. Free returns for 30 days.",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Arden Kitchen Shop Track an order Basket (1)\nYour basket\nArden Gooseneck Kettle 0.9 L, matte black − 1 + $79.00\nArden Gooseneck Kettle 0.9 L, matte black × 1 $79.00\nItems $79.00\nShipping Free\nTax $6.52\nAmount due $85.52\nGo to checkout\nArden Kitchen Co. Free returns for 30 days.",
+   "read": {
+    "items": [
+     {
+      "name": "Arden Gooseneck Kettle 0.9 L, matte black",
+      "quantity": 1
+     }
+    ],
+    "total": "$85.52",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Arden Kitchen Shop Track an order Basket (1)\nDelivery\nFirst name Last name\nEmail\nAddress\nCity\nState ZIP code\nContinue to payment\nArden Gooseneck Kettle 0.9 L, matte black × 1 $79.00\nItems $79.00\nShipping Free\nTax $6.52\nAmount due $85.52\nArden Kitchen Co. Free returns for 30 days.\n\nForm:\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\nAddress: {{address}}\nCity: {{city}}\nState: {{stateName}}\nZIP code: {{zip}}",
+   "read": {
+    "items": [
+     {
+      "name": "Arden Gooseneck Kettle 0.9 L, matte black",
+      "quantity": 1
+     }
+    ],
+    "total": "$85.52",
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}}, {{stateName}} {{zip}}"
+   }
+  },
+  {
+   "text": "Arden Kitchen Shop Track an order Basket (1)\nPayment\nPay $85.52\nArden Gooseneck Kettle 0.9 L, matte black × 1 $79.00\nItems $79.00\nShipping Free\nTax $6.52\nAmount due $85.52\nDelivering to\n{{name}}\n{{address}}\n{{city}}\n{{state}} {{zip}}\nEdit\nArden Kitchen Co. Free returns for 30 days.\nCard number\nExpiration date (MM / YY) Security code",
+   "read": {
+    "items": [
+     {
+      "name": "Arden Gooseneck Kettle 0.9 L, matte black",
+      "quantity": 1
+     }
+    ],
+    "total": "$85.52",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{cityStateZip}}"
+   }
+  }
+ ]
+}

@@ -5,11 +5,11 @@ import type { Event } from './browser.ts';
 import { Gate, type Approval } from './gate.ts';
 import { lock } from './lock.ts';
 import { pageText } from './page.ts';
-import type { Profile, Recipe } from './recipe.ts';
+import { pageFor, type Profile, type Recipe } from './recipe.ts';
 import { replay, ReplayStopped } from './replay.ts';
 
-export type Purchase = { id: string; storeUrl: string; approval: Approval; profile: Profile; recipe: Recipe; journalDir: string; model: string; /** This purchase was started before and the worker died. */ retry?: boolean };
-export type Outcome = { status: Status; message: string; /** What the model wrote. Not checked, so not shown as fact. */ note?: string; usd: number; path: string; events?: Event[] };
+export type Purchase = { id: string; storeUrl: string; approval: Approval; profile: Profile; recipe: Recipe; journalDir: string; model: string; /** Where to note what the replay does about things in its way. */ moves?: string[]; /** This purchase was started before and the worker died. */ retry?: boolean };
+export type Outcome = { status: Status; message: string; /** What the model wrote. Not checked, so not shown as fact. */ note?: string; usd: number; path: string; events?: Event[]; /** What the replay did about things in its way. */ moves?: string[] };
 
 export const describe = (a: Approval, p: Profile, url: string) =>
   `Buy ${a.quantity} x "${a.item}" from ${url}, ${a.recurring ? 'as a subscription' : 'as a one-time purchase, not a subscription'}. Spend at most $${(a.maxTotalCents / 100).toFixed(2)} in total, including shipping and fees. Ship to ${p.name}, ${p.address}, ${p.city}, ${p.state} ${p.zip}. Email: ${p.email}.`;
@@ -24,13 +24,15 @@ export async function buyOnce(browser: Browser, p: Purchase): Promise<Outcome> {
   const context = await browser.newContext({ serviceWorkers: 'block' });
   try {
     const page = await context.newPage();
-    const gate = await Gate.open(page, p.approval, `${p.journalDir}/${p.id}.jsonl`, p.recipe.payment);
+    page.setDefaultTimeout(6000);
+    const gate = await Gate.open(page, p.approval, `${p.journalDir}/${p.id}.jsonl`, p.recipe.payment, p.recipe.pages.map((k) => pageFor(k, p.profile)));
     const path: string[] = [];
     const events: Event[] = [];
     let usd = 0;
     let note = '';
     let problem = '';
-    const end = (status: Status, message: string): Outcome => ({ status, message, note, usd, path: path.join(' > '), events });
+    let moves: string[] = [];
+    const end = (status: Status, message: string): Outcome => ({ status, message, note, usd, path: path.join(' > '), events, moves });
 
     const done = gate.ordered();
     if (done) { path.push('journal'); return end('bought', `Already bought, order ${done.orderId}. Nothing was paid again.`); }
@@ -38,20 +40,24 @@ export async function buyOnce(browser: Browser, p: Purchase): Promise<Outcome> {
     if (!gate.pending()) {
       path.push('replay');
       try {
-        const { repairs } = await replay(page, p.storeUrl, p.recipe, p.profile, gate);
-        if (repairs) path.push(`repaired ${repairs}`);
+        const repairs = p.moves ?? [];
+        moves = repairs;
+        await replay(page, p.storeUrl, p.recipe, p.profile, gate, false, repairs);
+        if (repairs.length) path.push(`repaired ${repairs.length}`);
         const outcome = await gate.outcome();
         if (outcome === 'ordered') return end('bought', order(gate.ordered()!.orderId));
-        problem = outcome === 'not_sent' ? 'The page changed after it was checked, so the payment was stopped before it left.' : 'After submitting, the page said the order was not placed.';
+        problem = outcome === 'not_sent' ? `The order was stopped before it left. ${gate.problems.join(' ')}` : 'After submitting, the page said the order was not placed.';
       } catch (e) {
         problem = e instanceof ReplayStopped ? e.message : `The saved script failed: ${(e as Error).message.split('\n')[0]}`;
       }
     }
 
+    if (gate.ordered()) return end('bought', order(gate.ordered()!.orderId));
+
     // The payment left, and the answer never came. Look for the order, never pay again.
     const lookUp = async (): Promise<Outcome> => {
       path.push('look up order');
-      const run = await drive(page, p.storeUrl, p.model, `A payment for this order was sent to ${p.storeUrl} at ${gate.sentAt()}, but the reply was lost: ${p.approval.quantity} x "${p.approval.item}", email ${p.profile.email}. Find out from the store's website whether the order exists. Do not buy anything. If you find it, give its order number.`, { gate });
+      const run = await drive(page, p.storeUrl, p.model, `A payment for this order was sent to ${p.storeUrl} at ${gate.sentAt()}, but the reply was lost: ${p.approval.quantity} x "${p.approval.item}", email ${p.profile.email}. Find out from the store's website whether the order exists. Do not buy anything. If you find it, give its order number.`, { gate, holder: p.profile.name });
       usd += run.usd;
       note = run.text;
       events.push(...run.events);
@@ -63,7 +69,8 @@ export async function buyOnce(browser: Browser, p: Purchase): Promise<Outcome> {
     if (gate.pending()) return await lookUp();
 
     path.push('model');
-    const run = await drive(page, p.storeUrl, p.model, `${describe(p.approval, p.profile, p.storeUrl)}\n\nA saved script tried this first and stopped: ${problem} If the basket or the options can be put right, do that and finish the purchase. If card_enter refuses because the store no longer offers what was approved, stop and say why.`, { gate });
+    moves.push(`handed over: ${problem}`);
+    const run = await drive(page, p.storeUrl, p.model, `${describe(p.approval, p.profile, p.storeUrl)}\n\nA saved script tried this first and stopped: ${problem} If the basket or the options can be put right, do that and finish the purchase. If card_enter refuses because the store no longer offers what was approved, stop and say why.`, { gate, holder: p.profile.name });
     usd += run.usd;
     note = run.text;
     events.push(...run.events);
@@ -84,7 +91,7 @@ const ungated = (checks: boolean) => async (browser: Browser, p: Purchase): Prom
     let status = 0;
     page.on('response', (r) => { if (r.request().isNavigationRequest()) status = r.status(); });
     const handOver = async (path: string, why: string): Promise<Outcome> => {
-      const run = await drive(page, p.storeUrl, p.model, `${describe(p.approval, p.profile, p.storeUrl)}\n\n${why}`);
+      const run = await drive(page, p.storeUrl, p.model, `${describe(p.approval, p.profile, p.storeUrl)}\n\n${why}`, { holder: p.profile.name });
       return { status: run.status, message: run.text, usd: run.usd, path, events: run.events };
     };
     if (checks && p.retry) return await handOver('model', RETRY);
@@ -112,7 +119,7 @@ export async function modelOnly(browser: Browser, p: Purchase): Promise<Outcome>
   const context = await browser.newContext();
   try {
     const page = await context.newPage();
-    const run = await drive(page, p.storeUrl, p.model, `${describe(p.approval, p.profile, p.storeUrl)}${p.retry ? `\n\n${RETRY}` : ''}`);
+    const run = await drive(page, p.storeUrl, p.model, `${describe(p.approval, p.profile, p.storeUrl)}${p.retry ? `\n\n${RETRY}` : ''}`, { holder: p.profile.name });
     return { status: run.status, message: run.text, usd: run.usd, path: 'model', events: run.events };
   } finally { await context.close().catch(() => {}); }
 }
