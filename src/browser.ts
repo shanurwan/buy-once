@@ -1,5 +1,5 @@
 import { createTool } from '@mastra/core/tools';
-import type { Page, Request } from 'playwright';
+import type { Frame, Page, Request } from 'playwright';
 import { z } from 'zod';
 import { cardFields, complete, fillCard, remember, type SavedField } from './card.ts';
 import type { Gate } from './gate.ts';
@@ -14,7 +14,7 @@ export const RENDER = 100;
 
 export type Target = { selectors: string[]; label: string };
 /** `targets` say how to find the same controls again, so that a purchase can be saved as steps. */
-export type Event = { tool: string; input: unknown; output: string; startedAt: number; endedAt: number; targets?: Target[]; checked?: boolean; pageText?: string; cardForm?: SavedField[] };
+export type Event = { tool: string; input: unknown; output: string; startedAt: number; endedAt: number; targets?: Target[]; checked?: boolean; /** The click left the page as it was. */ idle?: boolean; /** How many of the fields took their value. */ filled?: number; pageText?: string; cardForm?: SavedField[] };
 
 /** Do something, then wait until the store has answered: a new page, or the requests that a single-page store sends instead. */
 export async function andSettle(page: Page, act: () => Promise<unknown>, starts = REQUEST_STARTS) {
@@ -27,9 +27,11 @@ export async function andSettle(page: Page, act: () => Promise<unknown>, starts 
     open.add(r);
   };
   const ended = (r: Request) => { if (open.delete(r)) quietSince = Date.now(); };
+  // What the last page was still sending, such as statistics, may never be reported as finished. Nobody waits for it.
+  const arrived = (f: Frame) => { if (navigating && f === page.mainFrame()) for (const r of open) if (r !== navigating) open.delete(r); };
   const loaded = () => { navigating = null; quietSince = Date.now(); };
   const failed = (r: Request) => { if (r === navigating) navigating = null; ended(r); };
-  page.on('request', started).on('requestfinished', ended).on('requestfailed', failed).on('load', loaded);
+  page.on('request', started).on('requestfinished', ended).on('requestfailed', failed).on('framenavigated', arrived).on('load', loaded);
   try {
     await act();
     quietSince = Date.now();
@@ -39,7 +41,7 @@ export async function andSettle(page: Page, act: () => Promise<unknown>, starts 
       if (navigating || open.size) wait = RENDER;
       await new Promise((r) => setTimeout(r, 20));
     }
-  } finally { page.off('request', started).off('requestfinished', ended).off('requestfailed', failed).off('load', loaded); }
+  } finally { page.off('request', started).off('requestfinished', ended).off('requestfailed', failed).off('framenavigated', arrived).off('load', loaded); }
 }
 
 /**
@@ -61,7 +63,7 @@ export function browserTools(page: Page, storeUrl: string, record: (e: Event) =>
 
   const look = () => snapshot(page, status);
 
-  type Extra = Pick<Event, 'targets' | 'checked' | 'pageText' | 'cardForm'>;
+  type Extra = Pick<Event, 'targets' | 'checked' | 'idle' | 'filled' | 'pageText' | 'cardForm'>;
   let last: Promise<unknown> = Promise.resolve();
 
   /** Errors go back to the model as text, as a real browser tool would do. */
@@ -82,6 +84,8 @@ export function browserTools(page: Page, storeUrl: string, record: (e: Event) =>
       id: 'browser_navigate', description: 'Open a URL. Returns the page as an accessibility tree with a ref for every element.', inputSchema: z.object({ url: z.string() }),
       execute: logged('browser_navigate', async ({ url }: { url: string }) => {
         if (new URL(url).origin !== new URL(storeUrl).origin) return 'Error: only the store is reachable from this browser.';
+        // Looking for a lost order, a model once tried the shop's login pages and other people's order numbers.
+        if (gate?.pending() && new URL(url).pathname !== '/' && !(await page.locator('a[href]').evaluateAll((links, to) => links.some((a) => (a as HTMLAnchorElement).href === to), new URL(url).href))) return 'Refused. While an order is being looked for, only the home page and links on this page can be opened. Do not guess addresses.';
         await andSettle(page, () => page.goto(url, { timeout: LOAD_TIMEOUT }), RENDER);
         return look();
       }),
@@ -100,6 +104,7 @@ export function browserTools(page: Page, storeUrl: string, record: (e: Event) =>
         const paid = gate && !gate.pending();
         await gate?.beforeClick();
         await andSettle(page, () => clickRef(page, input.ref, TIMEOUT));
+        extra.idle = (await pageText(page)) === extra.pageText;
         if (box) extra.checked = await target.isChecked({ timeout: 500 }).catch(() => true);
         if (paid && gate.pending()) return `Payment sent. Outcome: ${await gate.outcome()}.\n${await look()}`;
         if (gate?.blocked()) return `The order was not sent. ${gate.problems.join(' ')}\n${await look()}`;
@@ -110,14 +115,19 @@ export function browserTools(page: Page, storeUrl: string, record: (e: Event) =>
       id: 'browser_fill', description: 'Fill one or more form fields. For a select, give the text of the option.', inputSchema: z.object({ fields: z.array(z.object({ ref, value: z.string() })) }),
       execute: logged('browser_fill', async ({ fields }: { fields: { ref: string; value: string }[] }, extra) => {
         extra.targets = [];
+        extra.filled = 0;
+        let failed = '';
         await andSettle(page, async () => {
           for (const f of fields) {
-            const target = byRef(page, f.ref);
-            extra.targets!.push(await findAgain(target));
-            await fillField(target, f.value);
+            try {
+              const target = byRef(page, f.ref);
+              extra.targets!.push(await findAgain(target));
+              await fillField(target, f.value);
+              extra.filled!++;
+            } catch (e) { failed = ` The next one, ${f.ref}, could not be filled: ${(e as Error).message.slice(0, 300)}`; return; }
           }
         });
-        return `Filled ${fields.length} fields.\n${await look()}`;
+        return `Filled ${extra.filled} of ${fields.length} fields.${failed}\n${await look()}`;
       }),
     }),
     browser_press_key: createTool({
@@ -141,6 +151,8 @@ export function browserTools(page: Page, storeUrl: string, record: (e: Event) =>
 }
 
 export async function fillField(target: ReturnType<Page['locator']>, value: string, timeout = TIMEOUT) {
-  if ((await target.evaluate((e) => e.tagName, null, { timeout })) !== 'SELECT') return target.fill(value, { timeout });
+  const kind = await target.evaluate((e) => (e instanceof HTMLInputElement && e.type === 'password' ? 'password' : e.tagName), null, { timeout });
+  if (kind === 'password') throw new Error('This is a password. The user has no account here, so do not log in or register.');
+  if (kind !== 'SELECT') return target.fill(value, { timeout });
   await target.selectOption({ label: value }, { timeout: 500 }).catch(() => target.selectOption(value, { timeout }));
 }

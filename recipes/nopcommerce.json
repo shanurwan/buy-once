@@ -1,0 +1,342 @@
+{
+ "store": {
+  "url": "http://127.0.0.1:4204",
+  "item": "Night Visions"
+ },
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/checkout/OpcConfirmOrder/"
+  },
+  "card": [
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/*/"
+   }
+  ],
+  "other": [
+   {
+    "host": "www.google-analytics.com",
+    "path": "/g/collect"
+   },
+   {
+    "host": "www.google.com",
+    "path": "/g/collect"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/addproducttocart/details/*/*"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/cart"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/checkout/OpcSaveBilling/"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Search store\"i]",
+      "internal:text=\"Search store\"s"
+     ],
+     "label": "Search store",
+     "value": "Night Visions"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Search\"i]",
+    "internal:text=\"SEARCH\"s"
+   ],
+   "label": "SEARCH"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Night Visions\"s]",
+    "internal:text=\"Night Visions\"s"
+   ],
+   "label": "Night Visions"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "#add-to-cart-button-36",
+    "internal:text=\"ADD TO CART\"s"
+   ],
+   "label": "ADD TO CART"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Shopping cart (1)\"i]",
+    "internal:text=\"Shopping cart (1)\"s"
+   ],
+   "label": "Shopping cart (1)"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=checkbox[name=\"I agree with the terms of\"i]",
+    "internal:text=\"I agree with the terms of service and I adhere to them unconditionally\"s"
+   ],
+   "label": "I agree with the terms of service and I adhere to them unconditionally",
+   "checked": true
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Checkout\"i]",
+    "internal:text=\"CHECKOUT\"s"
+   ],
+   "label": "CHECKOUT"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Checkout as Guest\"i]",
+    "internal:text=\"CHECKOUT AS GUEST\"s"
+   ],
+   "label": "CHECKOUT AS GUEST"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"First name:\"i]",
+      "internal:text=\"First name:\"s"
+     ],
+     "label": "First name:",
+     "from": "firstName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Last name:\"i]",
+      "internal:text=\"Last name:\"s"
+     ],
+     "label": "Last name:",
+     "from": "lastName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email:\"i]",
+      "internal:text=\"Email:\"s"
+     ],
+     "label": "Email:",
+     "from": "email"
+    },
+    {
+     "selectors": [
+      "internal:label=\"State / province:\"i",
+      "internal:text=\"Select state AA (Armed Forces Americas) AE (Armed Forces Europe) Alabama Alaska \"s"
+     ],
+     "label": "Select state AA (Armed Forces Americas) AE (Armed Forces Europe) Alabama Alaska ",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"City:\"i]",
+      "internal:text=\"City:\"s"
+     ],
+     "label": "City:",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Address 1:\"i]",
+      "internal:text=\"Address 1:\"s"
+     ],
+     "label": "Address 1:",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Zip / postal code:\"i]",
+      "internal:text=\"Zip / postal code:\"s"
+     ],
+     "label": "Zip / postal code:",
+     "from": "zip"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Phone number:\"i]",
+      "internal:text=\"Phone number:\"s"
+     ],
+     "label": "Phone number:",
+     "from": "phone"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"CONTINUE\"s"
+   ],
+   "label": "CONTINUE"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Cardholder name:\"i]",
+      "internal:text=\"Cardholder name:\"s"
+     ],
+     "label": "Cardholder name:",
+     "from": "name"
+    }
+   ]
+  },
+  {
+   "do": "card",
+   "pageText": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nCheckout\n1 Billing address\n2 Payment method\n3 Payment information\nSelect credit card:\nCardholder name:\nCard number:\nExpiration date: /\nCard code:\nBack\nContinue\n4 Confirm order\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nCreditCardType: Visa\nCardholder name:: {{name}}\nCard code:: \nSign up for our newsletter: "
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"CONTINUE\"s"
+   ],
+   "label": "CONTINUE"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Confirm\"i]",
+    "internal:text=\"CONFIRM\"s"
+   ],
+   "label": "CONFIRM"
+  }
+ ],
+ "pages": [
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (0)\nSearch\nNight Visions\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nWelcome to our store\nOnline shopping is the process consumers go through to purchase products or services over the Internet. You can edit this in the admin site.\nIf you have questions, see the Documentation, or post in the Forums at nopCommerce.com\nElectronics Apparel Digital downloads\nFeatured products\nBuild your own computer\n$1,200.00\nAdd to cart\nApple MacBook Pro\n$1,800.00\nAdd to cart\nHTC smartphone\n$245.00\nAdd to cart\n$25 Virtual Gift Card\n$25.00\nAdd to cart\nNews\nNew online store is open!\n-Wednesday, December 30, 2026\nThe new nopCommerce store is open now! We are very excited to offer our new range of products. We will be constantly adding to our range so please register on our site.\ndetails\nnopCommerce new release!\n-Wednesday, December 30, 2026\nnopCommerce includes everything you need to begin your e-commerce online store. We have thought of everything and it's all included! nopCommerce is a fully customizable shopping cart\ndetails\nAbout nopCommerce\n-Wednesday, December 30, 2026\nIt's stable and highly usable. From downloads to documentation, www.nopCommerce.com offers a comprehensive base of information, resources, and support to the nopCommerce community.\ndetails\nView News Archive\nCommunity poll\nDo you like nopCommerce?\nExcellent Good Poor Very bad\nVote\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: Night Visions\nExcellent: not ticked\nGood: not ticked\nPoor: not ticked\nVery bad: not ticked\nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (0)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nFilter by price\n0 10000\nCategories\nComputers\nElectronics\nApparel\nDigital downloads\nBooks\nJewelry\nGift Cards\nManufacturers\nApple\nHP\nView all\nPopular tags\napparel awesome\nbook camera cell\ncompact computer\ncool digital game\njeans jewelry nice shirt\nshoes\nView all\nSearch\nSearch keyword:\nAdvanced search\nSearch\nSort by Display per page\nNight Visions\n$2.80\nAdd to cart\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nSearch keyword:: Night Visions\nAdvanced search: not ticked\nSelect product sort order: Position\nSelect number of products per page: 6\nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (0)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nHome / Digital downloads / Night Visions\nNight Visions\nNight Visions is the debut studio album by American rock band Imagine Dragons.\n1 review(s)\nSKU: NIGHT_VSN\nDownload sample\n$2.80\nAdd to cart\nAdd to wishlist Add to compare list Email a friend\nOriginal Release Date: September 4, 2012\nRelease Date: September 4, 2012\nGenre - Alternative rock, indie rock, electronic rock\nLabel - Interscope/KIDinaKORNER\nCopyright: (C) 2011 Interscope Records\nProduct tags\nawesome (18) , digital (3)\nCustomers who bought this item also bought\nIf You Wait (donation)\nAdd to cart\nScience & Faith\nAdd to cart\nRelated products\nIf You Wait (donation)\nAdd to cart\nScience & Faith\nAdd to cart\nExisting reviews\nSome sample review\nThis sample review is for the Night Visions. I've been waiting for this product to be available. It is priced just right.\nFrom: John | Date: 12/30/2026 5:44 AM\nWas this review helpful? Yes No (0/0)\nOnly registered users can write reviews\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nEnter a quantity: 1\nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "The product has been added to your shopping cart\nSkip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nHome / Digital downloads / Night Visions\nNight Visions\nNight Visions is the debut studio album by American rock band Imagine Dragons.\n1 review(s)\nSKU: NIGHT_VSN\nDownload sample\n$2.80\nAdd to cart\nAdd to wishlist Add to compare list Email a friend\nOriginal Release Date: September 4, 2012\nRelease Date: September 4, 2012\nGenre - Alternative rock, indie rock, electronic rock\nLabel - Interscope/KIDinaKORNER\nCopyright: (C) 2011 Interscope Records\nProduct tags\nawesome (18) , digital (3)\nCustomers who bought this item also bought\nIf You Wait (donation)\nAdd to cart\nScience & Faith\nAdd to cart\nRelated products\nIf You Wait (donation)\nAdd to cart\nScience & Faith\nAdd to cart\nExisting reviews\nSome sample review\nThis sample review is for the Night Visions. I've been waiting for this product to be available. It is priced just right.\nFrom: John | Date: 12/30/2026 5:44 AM\nWas this review helpful? Yes No (0/0)\nOnly registered users can write reviews\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nEnter a quantity: 1\nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nThere are 1 item(s) in your cart.\nNight Visions\nUnit price: $2.80\nQuantity: 1\nSub-Total: $2.80\nGo to cart\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nShopping cart\nSKU Image Product(s) Price Qty. Total Remove\nNIGHT_VSN Night Visions $2.80 $2.80\nContinue shopping\nDiscount Code\nEnter your coupon here\nApply coupon\nGift Cards\nEnter gift card code\nAdd gift card\nSub-Total: $2.80\nShipping: Not required\nTax: $0.00\nTotal: $2.80\nI agree with the terms of service and I adhere to them unconditionally\n(read)\nCheckout\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nQty.:: 1\nEnter discount coupon code: \nEnter gift card code: \nI agree with the terms of service and I adhere to them unconditionally: not ticked\nSign up for our newsletter: ",
+   "read": {
+    "items": [
+     {
+      "name": "Night Visions",
+      "quantity": 1
+     }
+    ],
+    "total": "$2.80",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nShopping cart\nSKU Image Product(s) Price Qty. Total Remove\nNIGHT_VSN Night Visions $2.80 $2.80\nContinue shopping\nDiscount Code\nEnter your coupon here\nApply coupon\nGift Cards\nEnter gift card code\nAdd gift card\nSub-Total: $2.80\nShipping: Not required\nTax: $0.00\nTotal: $2.80\nI agree with the terms of service and I adhere to them unconditionally\n(read)\nCheckout\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nQty.:: 1\nEnter discount coupon code: \nEnter gift card code: \nI agree with the terms of service and I adhere to them unconditionally: ticked\nSign up for our newsletter: ",
+   "read": {
+    "items": [
+     {
+      "name": "Night Visions",
+      "quantity": 1
+     }
+    ],
+    "total": "$2.80",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nWelcome, Please Sign In!\nCheckout as a guest or register\nRegister and save time!\nRegister with us for future convenience:\nFast and easy check out\nEasy access to your order history and status\nCheckout as Guest Register\nReturning Customer\nEmail:\nPassword:\nRemember me? Forgot password?\nLog in\nAbout login / registration\nPut your login / registration information here. You can edit this in the admin site.\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nEmail:: \nRemember me?: not ticked\nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nCheckout\n1 Billing address\nFirst name: *\nLast name: *\nEmail: *\nCompany:\nCountry: *\nState / province:\nCity: *\nAddress 1: *\nAddress 2:\nZip / postal code: *\nPhone number: *\nFax number:\nContinue\n2 Payment method\n3 Payment information\n4 Confirm order\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nFirst name:: {{firstName}}\nLast name:: {{lastName}}\nEmail:: {{email}}\nCompany:: \nCountry:: United States of America\nState / province:: {{stateName}}\nCity:: {{city}}\nAddress 1:: {{address}}\nAddress 2:: \nZip / postal code:: {{zip}}\nPhone number:: {{phone}}\nFax number:: \nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{stateName}} {{zip}}, United States of America"
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nCheckout\n1 Billing address\n2 Payment method\n3 Payment information\nSelect credit card:\nCardholder name:\nCard number:\nExpiration date: /\nCard code:\nBack\nContinue\n4 Confirm order\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nCreditCardType: Visa\nCardholder name:: {{name}}\nCard code:: \nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nCheckout\n1 Billing address\n2 Payment method\n3 Payment information\nSelect credit card:\nCardholder name:\nCard number:\nExpiration date: /\nCard code:\nBack\nContinue\n4 Confirm order\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nCreditCardType: Visa\nCardholder name:: {{name}}\nSign up for our newsletter: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip navigation\nRegister Log in Wishlist (0) Shopping cart (1)\nSearch\nComputers Electronics Apparel Digital downloads Books Jewelry Gift Cards\nCheckout\n1 Billing address\n2 Payment method\n3 Payment information\n4 Confirm order\nBilling Address\n{{name}}\nEmail: {{email}}\nPhone: {{phone}}\nFax:\nUnited States of America\n{{stateName}}\n{{city}}\n{{address}}\n{{zip}}\nPayment\nPayment Method: Credit Card\nSKU Image Product(s) Price Qty. Total\nNIGHT_VSN Night Visions $2.80 1 $2.80\nSub-Total: $2.80\nShipping: Not required\nTax: $0.00\nTotal: $2.80\nBack\nConfirm\nInformation\nSitemap\nShipping & returns\nPrivacy notice\nConditions of Use\nAbout us\nContact us\nCustomer service\nSearch\nNews\nBlog\nRecently viewed products\nCompare products list\nNew products\nMy account\nMy account\nOrders\nAddresses\nShopping cart\nWishlist\nApply for vendor account\nFollow us\nNewsletter\nSubscribe\nCopyright © 2026 Your store name. All rights reserved.\nPowered by nopCommerce\n\nForm:\nSearch store: \nSign up for our newsletter: ",
+   "read": {
+    "items": [
+     {
+      "name": "Night Visions",
+      "quantity": 1
+     }
+    ],
+    "total": "$2.80",
+    "recurring": false,
+    "shipTo": null
+   }
+  }
+ ]
+}

@@ -2,16 +2,17 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
-import { drive } from '../src/agent.ts';
-import { describe, MODES, type Mode, type Outcome } from '../src/buy.ts';
+import { MODES, type Mode, type Outcome } from '../src/buy.ts';
 import { meter } from '../src/questions.ts';
-import { learn, watchRequests, type Profile, type Recipe } from '../src/recipe.ts';
+import { learnPurchase } from '../src/learn.ts';
+import { MODELS } from '../src/models.ts';
+import type { Profile, Recipe } from '../src/recipe.ts';
 import { POPUPS } from './popups.ts';
 import { SHOPS, startShop } from './shops.ts';
 import type { Approval, Order } from './types.ts';
 
 const { values: o } = parseArgs({ options: {
-  model: { type: 'string', default: 'claude-sonnet-5-6' }, modes: { type: 'string', default: 'buy-once' }, set: { type: 'string', default: 'dev' },
+  model: { type: 'string', default: MODELS.shopper }, modes: { type: 'string', default: 'buy-once' }, set: { type: 'string', default: 'dev' },
   shops: { type: 'string', default: SHOPS.join(',') }, popups: { type: 'string' }, n: { type: 'string', default: '1' }, jobs: { type: 'string', default: '8' }, out: { type: 'string', default: 'results/scratch/popups' }, relearn: { type: 'boolean', default: false }, reveal: { type: 'boolean', default: false }, 'learn-only': { type: 'boolean', default: false },
 } });
 const profile: Profile = { email: 'sam@example.com', name: 'Sam Reed', address: '12 Hill St', city: 'Austin', state: 'TX', zip: '78701' };
@@ -28,17 +29,15 @@ await Promise.all(shops.map(async (shop) => {
   const file = `recipes/${shop}.json`;
   if (o.relearn || !existsSync(file)) {
     const store = await startShop(shop, null);
-    const context = await browser.newContext();
     try {
-      const page = await context.newPage();
-      const sent = watchRequests(page);
       const t = Date.now();
-      const run = await drive(page, store.url, o.model, describe(store.approval, profile, store.url), { holder: profile.name });
-      writeFileSync(`${o.out}/learn-${shop}.json`, JSON.stringify({ run, sent, orders: store.orders, mistakes: store.mistakes }, null, 1));
-      if (store.orders.length !== 1 || !right(store.orders[0]!, store.approval)) throw new Error(`the model did not buy the right thing: ${run.text}`);
-      writeFileSync(file, JSON.stringify(await learn(run.events, profile, sent), null, 1) + '\n');
+      const { recipe: { store: _, ...recipe }, run } = await learnPurchase(browser, store.url, store.approval, profile, o.model, (r, sent) => {
+        writeFileSync(`${o.out}/learn-${shop}.json`, JSON.stringify({ run: r, sent, orders: store.orders, mistakes: store.mistakes }, null, 1));
+        if (store.orders.length !== 1 || !right(store.orders[0]!, store.approval)) throw new Error(`the model did not buy the right thing: ${r.text}`);
+      });
+      writeFileSync(file, JSON.stringify(recipe, null, 1) + '\n');
       console.log(`${shop.padEnd(12)} learned in ${((Date.now() - t) / 1000).toFixed(1)}s for $${run.usd.toFixed(3)}`);
-    } catch (e) { console.log(shop.padEnd(12), 'NOT LEARNED', (e as Error).message.slice(0, 400)); return; } finally { await context.close(); await store.close(); }
+    } catch (e) { console.log(shop.padEnd(12), 'NOT LEARNED', (e as Error).message.slice(0, 400)); return; } finally { await store.close(); }
   }
   recipes[shop] = JSON.parse(readFileSync(file, 'utf8')) as Recipe;
 }));

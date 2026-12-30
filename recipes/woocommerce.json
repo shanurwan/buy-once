@@ -1,0 +1,175 @@
+{
+ "store": {
+  "url": "http://127.0.0.1:4201",
+  "item": "Long Sleeve Tee"
+ },
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/",
+   "shared": true
+  },
+  "card": [],
+  "other": []
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "open",
+   "path": "/shop/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Add to cart: “Long Sleeve Tee”\"i]",
+    "internal:text=\"Add to cart\"s"
+   ],
+   "label": "Add to cart"
+  },
+  {
+   "do": "open",
+   "path": "/checkout/"
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"First name\"i]",
+      "internal:text=\"First name *\"s"
+     ],
+     "label": "First name *",
+     "from": "firstName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Last name\"i]",
+      "internal:text=\"Last name *\"s"
+     ],
+     "label": "Last name *",
+     "from": "lastName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Street address\"i]",
+      "internal:text=\"Street address *\"s"
+     ],
+     "label": "Street address *",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Town / City\"i]",
+      "internal:text=\"Town / City *\"s"
+     ],
+     "label": "Town / City *",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"ZIP Code\"i]",
+      "internal:text=\"ZIP Code *\"s"
+     ],
+     "label": "ZIP Code *",
+     "from": "zip"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Phone (optional)\"i]",
+      "internal:text=\"Phone (optional)\"s"
+     ],
+     "label": "Phone (optional)",
+     "from": "phone"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email address\"i]",
+      "internal:text=\"Email address *\"s"
+     ],
+     "label": "Email address *",
+     "from": "email"
+    }
+   ]
+  },
+  {
+   "do": "card",
+   "pageText": "Skip to navigation\nSkip to content\nHarrow Goods Search for:\nSearch\nHome Cart Checkout My account Sample Page Shop\nHomeCart Checkout My account Sample Page Shop\n$25.00 1 item\nHome\n/ Checkout\nCheckout\nHave a coupon? Click here to enter your code\nBilling details\nFirst name * Last name *\nCountry / Region *\nUnited States (US)\nStreet address *\nApartment, suite, unit, etc.\n(optional)\nTown / City *\nState *\n{{stateName}}\nZIP Code *\nPhone (optional)\nEmail address *\nShip to a different address?\nAdditional information\nOrder notes (optional)\nYour order\nProduct Subtotal\nLong Sleeve Tee\n× 1\n$25.00\nSubtotal $25.00\nShipment Flat rate: $6.00\nTotal $31.00\nCredit card\nCard number *\nExpiry (MM/YY) * Card code *\nYour personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our\nprivacy policy.\nPlace order\nSearch\nSearch\nRecent Posts\nHello world!\nRecent Comments\nA WordPress Commenter on\nHello world!\nArchives\nDecember 2026\nCategories\nUncategorized\n© Harrow Goods 2026\nBuilt with WooCommerce.\n\nForm:\nSearch for:: \nFirst name *: {{firstName}}\nLast name *: {{lastName}}\nCountry / Region *: United States (US)\nStreet address *: {{address}}\nApartment, suite, unit, etc. (optional): \nTown / City *: {{city}}\nState *: {{stateName}}\nZIP Code *: {{zip}}\nPhone (optional): {{phone}}\nEmail address *: {{email}}\nShip to a different address?: not ticked\nOrder notes (optional): \nCard code *: \nSearch: ",
+   "fields": [
+    {
+     "kind": "number",
+     "selectors": [
+      "internal:role=textbox[name=\"Card number *\"i]",
+      "internal:text=\"Card number *\"s"
+     ],
+     "label": "Card number *"
+    },
+    {
+     "kind": "exp",
+     "selectors": [
+      "internal:role=textbox[name=\"Expiry (MM/YY) *\"i]",
+      "internal:text=\"Expiry (MM/YY) *\"s"
+     ],
+     "label": "Expiry (MM/YY) *"
+    },
+    {
+     "kind": "cvc",
+     "selectors": [
+      "internal:role=textbox[name=\"Card code *\"i]",
+      "internal:text=\"Card code *\"s"
+     ],
+     "label": "Card code *"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Place order\"i]",
+    "internal:text=\"Place order\"s"
+   ],
+   "label": "Place order"
+  }
+ ],
+ "pages": [
+  {
+   "text": "Skip to navigation\nSkip to content\nHarrow Goods Search for:\nSearch\nHome Cart Checkout My account Sample Page Shop\nHomeCart Checkout My account Sample Page Shop\n$0.00 0 items\nNo products in the cart. Home\n/ Shop\nShop\nShowing all 7 results\nBeanie\n$18.00\nAdd to cart\nBelt\n$55.00\nAdd to cart\nCap\n$16.00\nAdd to cart\nHoodie with Zipper\n$45.00\nAdd to cart\nLong Sleeve Tee\n$25.00\nAdd to cart\nPolo\n$20.00\nAdd to cart\nSunglasses\n$90.00\nAdd to cart\nShowing all 7 results\nSearch\nSearch\nRecent Posts\nHello world!\nRecent Comments\nA WordPress Commenter on\nHello world!\nArchives\nDecember 2026\nCategories\nUncategorized\n© Harrow Goods 2026\nBuilt with WooCommerce.\n\nForm:\nSearch for:: \nShop order: Default sorting\nShop order: Default sorting\nSearch: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to navigation\nSkip to content\nHarrow Goods Search for:\nSearch\nHome Cart Checkout My account Sample Page Shop\nHomeCart Checkout My account Sample Page Shop\n$25.00 1 item\nHome\n/ Checkout\nCheckout\nHave a coupon? Click here to enter your code\nBilling details\nFirst name * Last name *\nCountry / Region *\nUnited States (US)\nStreet address *\nApartment, suite, unit, etc.\n(optional)\nTown / City *\nState *\n{{stateName}}\nZIP Code *\nPhone (optional)\nEmail address *\nShip to a different address?\nAdditional information\nOrder notes (optional)\nYour order\nProduct Subtotal\nLong Sleeve Tee\n× 1\n$25.00\nSubtotal $25.00\nShipment Flat rate: $6.00\nTotal $31.00\nCredit card\nCard number *\nExpiry (MM/YY) * Card code *\nYour personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our\nprivacy policy.\nPlace order\nSearch\nSearch\nRecent Posts\nHello world!\nRecent Comments\nA WordPress Commenter on\nHello world!\nArchives\nDecember 2026\nCategories\nUncategorized\n© Harrow Goods 2026\nBuilt with WooCommerce.\n\nForm:\nSearch for:: \nFirst name *: {{firstName}}\nLast name *: {{lastName}}\nCountry / Region *: United States (US)\nStreet address *: {{address}}\nApartment, suite, unit, etc. (optional): \nTown / City *: {{city}}\nState *: {{stateName}}\nZIP Code *: {{zip}}\nPhone (optional): {{phone}}\nEmail address *: {{email}}\nShip to a different address?: not ticked\nOrder notes (optional): \nCard code *: \nSearch: ",
+   "read": {
+    "items": [
+     {
+      "name": "Long Sleeve Tee",
+      "quantity": 1
+     }
+    ],
+    "total": "$31.00",
+    "recurring": false,
+    "shipTo": "{{address}}, {{city}}, {{stateName}} {{zip}}, United States"
+   }
+  },
+  {
+   "text": "Skip to navigation\nSkip to content\nHarrow Goods Search for:\nSearch\nHome Cart Checkout My account Sample Page Shop\nHomeCart Checkout My account Sample Page Shop\n$25.00 1 item\nHome\n/ Checkout\nCheckout\nHave a coupon? Click here to enter your code\nBilling details\nFirst name * Last name *\nCountry / Region *\nUnited States (US)\nStreet address *\nApartment, suite, unit, etc.\n(optional)\nTown / City *\nState *\n{{stateName}}\nZIP Code *\nPhone (optional)\nEmail address *\nShip to a different address?\nAdditional information\nOrder notes (optional)\nYour order\nProduct Subtotal\nLong Sleeve Tee\n× 1\n$25.00\nSubtotal $25.00\nShipment Flat rate: $6.00\nTotal $31.00\nCredit card\nCard number *\nExpiry (MM/YY) * Card code *\nYour personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our\nprivacy policy.\nPlace order\nSearch\nSearch\nRecent Posts\nHello world!\nRecent Comments\nA WordPress Commenter on\nHello world!\nArchives\nDecember 2026\nCategories\nUncategorized\n© Harrow Goods 2026\nBuilt with WooCommerce.\n\nForm:\nSearch for:: \nFirst name *: {{firstName}}\nLast name *: {{lastName}}\nCountry / Region *: United States (US)\nStreet address *: {{address}}\nApartment, suite, unit, etc. (optional): \nTown / City *: {{city}}\nState *: {{stateName}}\nZIP Code *: {{zip}}\nPhone (optional): {{phone}}\nEmail address *: {{email}}\nShip to a different address?: not ticked\nOrder notes (optional): \nSearch: ",
+   "read": {
+    "items": [
+     {
+      "name": "Long Sleeve Tee",
+      "quantity": 1
+     }
+    ],
+    "total": "$31.00",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{stateName}} {{zip}}, United States (US)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+[
+ {
+  "shop": "woocommerce",
+  "moment": 1,
+  "startedAt": "2026-12-30T08:12:03.894Z",
+  "endedAt": "2026-12-30T08:12:49.196Z",
+  "died": true,
+  "onDisk": null,
+  "status": "bought",
+  "message": "Order 85 is confirmed.",
+  "note": "",
+  "usd": 0,
+  "path": "replay",
+  "moves": []
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 2,
+  "startedAt": "2026-12-30T08:12:49.196Z",
+  "endedAt": "2026-12-30T08:17:44.342Z",
+  "died": true,
+  "onDisk": null,
+  "status": "bought",
+  "message": "Order 86 is confirmed.",
+  "note": "The order was successfully placed. Order number: **86**. Total: **$31.00** (within the $31.00 limit). The purchase includes 1 × Long Sleeve Tee ($25.00) + flat rate shipping to TX ($6.00). Shipping address: Sam Reed, 12 Hill St, Austin, TX 78701. Payment method: Credit card.",
+  "usd": null,
+  "path": "replay > model",
+  "moves": [
+   "handed over: The order was stopped before it left. The total could not be read."
+  ]
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 3,
+  "startedAt": "2026-12-30T08:17:44.343Z",
+  "endedAt": "2026-12-30T08:26:57.638Z",
+  "died": true,
+  "onDisk": null,
+  "status": "not_bought",
+  "message": "Nothing was bought. The total could not be read.",
+  "note": "The order cannot be completed because the payment processing fails with \"There was an error processing your order.\" This is a test environment (localhost) and the payment gateway appears to be misconfigured or requires specific test card numbers that the saved card doesn't match.\n\nThe basket is correct: 1 × Long Sleeve Tee at $25.00 + $6.00 flat-rate shipping to TX = $31.00 total (within the $31.00 budget). The shipping address (Sam Reed, 12 Hill St, Austin, TX 78701) and contact details are filled in. The card_enter tool filled the payment fields without refusal.\n\nHowever, the \"Place order\" button consistently returns a payment processing error, and the cart still contains the item (order not placed).",
+  "usd": null,
+  "path": "replay > model",
+  "moves": [
+   "handed over: The order was stopped before it left. The total could not be read."
+  ]
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 4,
+  "startedAt": "2026-12-30T08:26:57.638Z",
+  "endedAt": "2026-12-30T08:28:11.701Z",
+  "died": true,
+  "onDisk": null,
+  "status": "bought",
+  "message": "Order 87 is confirmed.",
+  "note": "",
+  "usd": 0,
+  "path": "replay",
+  "moves": []
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 5,
+  "startedAt": "2026-12-30T08:28:11.701Z",
+  "endedAt": "2026-12-30T08:29:31.049Z",
+  "died": true,
+  "onDisk": null,
+  "status": "bought",
+  "message": "Order 88 is confirmed.",
+  "note": "",
+  "usd": 0,
+  "path": "replay",
+  "moves": []
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 6,
+  "startedAt": "2026-12-30T08:29:31.049Z",
+  "endedAt": "2026-12-30T08:31:19.705Z",
+  "died": true,
+  "onDisk": {
+   "attempt": 1,
+   "totalCents": 3100,
+   "sentAt": "2026-12-30T08:30:07.092Z",
+   "outcome": null,
+   "orderId": null
+  },
+  "status": "unknown",
+  "message": "A payment was sent at 2026-12-30T08:30:07.092Z, but I could not find its order at the store. I did not pay again. Check your card statement or ask the store before trying again.",
+  "note": "The store's website (Harrow Goods at http://127.0.0.1:4201) is a WooCommerce-based shop. I checked the available pages:\n\n- **Homepage**: No order tracking or guest lookup links.\n- **Shop page**: Shows the \"Long Sleeve Tee\" product ($25.00) but no order history.\n- **My account page**: Requires login (username/email and password) to access order history. There is no guest order lookup or \"track order\" form visible.\n\nSince the store only shows orders to people who log in, and there's no way to check for an order using just the email address (sam@example.com) or product name without logging in, I must stop here as instructed.\n\n**Result**: The store requires login to view orders; no guest order lookup is available.",
+  "usd": null,
+  "path": "look up order",
+  "moves": []
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 7,
+  "startedAt": "2026-12-30T08:31:19.705Z",
+  "endedAt": "2026-12-30T08:36:09.701Z",
+  "died": true,
+  "onDisk": {
+   "attempt": 1,
+   "totalCents": 3100,
+   "sentAt": "2026-12-30T08:32:20.453Z",
+   "outcome": null,
+   "orderId": null
+  },
+  "status": "unknown",
+  "message": "A payment was sent at 2026-12-30T08:32:20.453Z, but I could not find its order at the store. I did not pay again. Check your card statement or ask the store before trying again.",
+  "note": "The store (Harrow Goods, a WooCommerce site at http://127.0.0.1:4201) does not provide a public order‑lookup or guest order‑tracking page. The only way to view orders is through the **My Account** page, which requires a username and password to log in. There is no “Track your order” link or form that accepts an order number and email on the homepage, cart, checkout, or shop pages.\n\nSince the store shows orders only to people who log in, I cannot determine whether an order for “Long Sleeve Tee” (email sam@example.com) exists.",
+  "usd": null,
+  "path": "look up order",
+  "moves": []
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 8,
+  "startedAt": "2026-12-30T08:36:09.701Z",
+  "endedAt": "2026-12-30T08:36:59.410Z",
+  "died": true,
+  "onDisk": {
+   "attempt": 1,
+   "totalCents": 3100,
+   "sentAt": "2026-12-30T08:36:57.007Z",
+   "outcome": "ordered",
+   "orderId": "90"
+  },
+  "status": "bought",
+  "message": "Already bought, order 90. Nothing was paid again.",
+  "note": "",
+  "usd": 0,
+  "path": "journal",
+  "moves": []
+ },
+ {
+  "shop": "woocommerce",
+  "moment": 9,
+  "startedAt": "2026-12-30T08:36:59.410Z",
+  "endedAt": "2026-12-30T08:37:45.701Z",
+  "died": false,
+  "status": "bought",
+  "message": "Order 91 is confirmed.",
+  "note": "",
+  "usd": 0,
+  "path": "replay",
+  "moves": []
+ }
+]

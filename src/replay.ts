@@ -9,6 +9,7 @@ import { DETAILS, withDetails, type Profile, type Recipe, type Step } from './re
 const STEP_TIMEOUT = 1500;
 const CLICK_TIMEOUT = 800;
 const MOVES_PER_STEP = 6;
+const NOTICE = 6000;
 /** From this move on, the model also gets a picture. Most popups do not need one. */
 const PICTURE_FROM = 1;
 
@@ -45,6 +46,21 @@ const inFront = (target: Locator) => target.evaluate((e) => {
   while (over.parentElement && !over.parentElement.contains(e)) over = over.parentElement;
   return ((over as HTMLElement).innerText || over.getAttribute('title') || over.getAttribute('aria-label') || `a ${over.tagName.toLowerCase()} without text`).trim().replace(/\s+/g, ' ').slice(0, 200);
 }, null, { timeout: 300 }).catch(() => null);
+
+/** A notice such as "added to your basket" can lie over a control and leaves by itself. Pages mark these for screen readers. True if one was there and has gone. */
+async function noticeLeft(page: Page, target: Locator) {
+  const covered = () => target.evaluate((e) => {
+    const { left, top, width, height } = e.getBoundingClientRect();
+    const over = (e.getRootNode() as Document | ShadowRoot).elementFromPoint(left + width / 2, top + height / 2);
+    return !!over && !e.contains(over) && !!over.closest('[role=status], [role=alert], [aria-live=polite], [aria-live=assertive]');
+  }, null, { timeout: 300 }).catch(() => false);
+  if (!(await covered())) return false;
+  for (const until = Date.now() + NOTICE; Date.now() < until;) {
+    await page.waitForTimeout(100);
+    if (!(await covered())) return true;
+  }
+  return false;
+}
 
 /** Something is in the way. Make one move against it. Returns the step's own control if that turned out to be renamed. */
 async function clear(page: Page, gate: Gate, wanted: string, tried: string[], there: boolean, over: string | null): Promise<Locator | null> {
@@ -84,6 +100,7 @@ export async function replay(page: Page, storeUrl: string, recipe: Recipe, profi
   const insist = async (wanted: string, target: Target | null, act: (l: Locator | null) => Promise<unknown>, skip?: () => Promise<boolean>) => {
     const tried: string[] = [];
     let renamed: Locator | null = null;
+    let waited = false;
     for (;;) {
       try { return await act(renamed ?? (target && (await locate(page, target, tried.length ? CLICK_TIMEOUT : STEP_TIMEOUT)))); } catch (e) {
         gate?.revoke();
@@ -91,6 +108,7 @@ export async function replay(page: Page, storeUrl: string, recipe: Recipe, profi
         if (skip && !renamed && (await locate(page, target!, 0).then(() => false, () => true)) && (await skip())) return;
         if (tried.length >= MOVES_PER_STEP) throw new ReplayStopped(`Could not ${wanted}. Tried: ${tried.join('; ')}.`);
         const there = renamed ?? (target && (await locate(page, target, 0).catch(() => null)));
+        if (!waited && there && (await noticeLeft(page, there))) { waited = true; continue; }
         renamed = await clear(page, gate, wanted, tried, there !== null, there && (await inFront(there)));
         moves.push(tried.at(-1)!);
       }

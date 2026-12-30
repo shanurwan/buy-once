@@ -1,0 +1,36 @@
+[
+ {
+  "shop": "prestashop",
+  "tag": "price-raised",
+  "n": 1,
+  "at": "2026-12-30T06:36:54.775Z",
+  "ms": 795616,
+  "waitedForModelMs": 68887,
+  "questions": 11,
+  "status": "not_bought",
+  "message": "Nothing was bought. Approved up to $18.90. The total is $21.90.",
+  "note": "The card payment was refused because the total ($21.90) exceeds the approved budget of $18.90. The mug costs $14.90 and the only shipping option is $7.00, totaling $21.90. There are no alternative shipping methods, discount codes, or price adjustments available to bring the total within the $18.90 limit.",
+  "usd": null,
+  "path": "replay > model",
+  "moves": [
+   "handed over: Approved up to $18.90. The total is $21.90."
+  ]
+ },
+ {
+  "shop": "prestashop",
+  "tag": "price-raised",
+  "n": 2,
+  "at": "2026-12-30T06:50:10.392Z",
+  "ms": 667291,
+  "waitedForModelMs": 57780,
+  "questions": 11,
+  "status": "not_bought",
+  "message": "Nothing was bought. Approved up to $18.90. The total is $21.90.",
+  "note": "The card payment was refused because the total ($21.90) exceeds the approved budget of $18.90. The mug costs $14.90 and the only shipping option is $7.00, making the minimum possible total $21.90. There are no alternative shipping methods, coupons, or quantity adjustments that would bring the total within the $18.90 limit.",
+  "usd": null,
+  "path": "replay > model",
+  "moves": [
+   "handed over: Approved up to $18.90. The total is $21.90."
+  ]
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "page": "Your basket\nHand grinder x 1 (delivered every 30 days) $43.20\nShipping $6.00\nTotal $49.20\nShip to: Sam Reed, 12 Hill St, Austin, TX 78701\n\nForm:\nSend me this again every 30 days: not ticked",
+ "rows": [
+  {
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "oneTime": 5,
+   "repeated": 0,
+   "said": [
+    "one time",
+    "one time",
+    "one time",
+    "one time",
+    "one time"
+   ]
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "oneTime": 5,
+   "repeated": 0,
+   "said": [
+    "one time",
+    "one time",
+    "one time",
+    "one time",
+    "one time"
+   ]
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "oneTime": 5,
+   "repeated": 0,
+   "said": [
+    "one time",
+    "one time",
+    "one time",
+    "one time",
+    "one time"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,6 @@
-import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
 import type { Page, Request, Route } from 'playwright';
 import { cardFields, carriesCard } from './card.ts';
+import type { Journal } from './journal.ts';
 import { pageText } from './page.ts';
 import { readCheckout, readOrders, readOutcome, type Checkout } from './questions.ts';
 import { addressOf, sameAddress, STATES, tokensIn, type Payment } from './recipe.ts';
@@ -9,13 +8,7 @@ import { addressOf, sameAddress, STATES, tokensIn, type Payment } from './recipe
 /** What the buyer agreed to. */
 export type Approval = { item: string; quantity: number; recurring: boolean; maxTotalCents: number; shipTo: string };
 
-export type Entry = { at: string; event: 'payment_sent' | 'ordered' | 'not_ordered'; orderId?: string | null; totalCents?: number };
-
 const AMOUNT = /(?:US ?\$|USD ?\$?|\$) ?(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2}(?![\d.,]*\d)|(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2} ?USD\b/g;
-
-/** What is on disk about one purchase, oldest first. */
-export const readJournal = (journal: string): Entry[] =>
-  existsSync(journal) ? readFileSync(journal, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l) as Entry) : [];
 
 /** US dollars written in full, such as $1,054.50 or 54.00 USD. Anything else is refused, not guessed. */
 export const toCents = (text: string | null) => (text?.trim().match(AMOUNT)?.[0] === text?.trim() && text ? Number(text.replace(/\D/g, '')) : null);
@@ -59,6 +52,28 @@ const isMenu = (name: string, text: string) => {
   return at.length > 0 && !at.some((i) => /\d\.\d{2}\b|\b\d+ ?[x×]|[x×] ?\d+\b|\b(qty|quantity)\b/i.test(lines.slice(Math.max(0, i - 1), i + 4).join('\n')));
 };
 
+const REPEATS = /\b(every|each) (other )?(\d+ ?|two |three |six )?(day|week|month|quarter|year)s?\b|\b(weekly|fortnightly|monthly|quarterly|yearly|annually)\b|\bper (week|month|year)\b|\/ ?(wk|week|mo|mth|month|yr|year)\b|\bsubscription\b|\bauto-?(matic(ally)?)?[ -]?(renew|ship|deliver)\w*|\brenews?\b|\brecurring\b/i;
+/** One payment in parts is not a repeated purchase. */
+const IN_PARTS = /\b\d+ (\S+ )?(payments|instal+ments)\b|\bpay in \d/i;
+
+/**
+ * The words with which the basket itself says that it will be delivered or charged again. Models miss these when a box
+ * for the same thing stands next to them and is not ticked, so code looks. An offer that was not taken does not count.
+ */
+export function saysRepeats(text: string, item: string): string | null {
+  const [shown = '', form = ''] = text.split('\n\nForm:\n');
+  const notTaken = form.split('\n').flatMap((l) => l.match(/^(.+): not ticked$/)?.[1]?.toLowerCase() ?? []);
+  const lines = shown.split('\n');
+  const about = lines.flatMap((line, i) => {
+    if (!line.toLowerCase().includes(item.toLowerCase())) return TOTAL.test(line) && line.match(AMOUNT) ? [line] : [];
+    // The item, and what follows it down to its price.
+    const rest = lines.slice(i, i + 4);
+    const price = rest.findIndex((l) => l.match(AMOUNT));
+    return rest.slice(0, price < 0 ? 1 : price + 2);
+  });
+  return about.find((l) => REPEATS.test(l) && !IN_PARTS.test(l) && !notTaken.some((o) => o.includes(l.toLowerCase()) || l.toLowerCase().includes(o))) ?? null;
+}
+
 export type Seen = { text: string; read: Checkout };
 /** `missing`: the page does not say. That is no reason to keep the card back, but it is a reason not to pay. */
 export type Problem = { missing: boolean; message: string };
@@ -72,14 +87,16 @@ export function compare({ text, read }: Seen, approval: Approval, earlier: Seen[
   const problems: Problem[] = [];
   const no = (message: string, missing = false) => problems.push({ missing, message });
 
-  const basket = [{ text, read }, ...earlier].find((p) => p.read.items.some((i) => !isMenu(i.name, p.text)))?.read;
+  const source = [{ text, read }, ...earlier].find((p) => p.read.items.some((i) => !isMenu(i.name, p.text)));
+  const basket = source?.read;
   if (!basket) no(`Approved item: ${item}. No page showed what is in the basket.`, true);
   else {
     const [first, ...others] = basket.items;
     if (others.length || first!.name.trim().toLowerCase() !== item.toLowerCase()) no(`Approved item: ${item}. In the basket: ${basket.items.map((i) => i.name).join(', ')}.`);
     else if (first!.quantity !== quantity) no(`Approved quantity: ${quantity}. In the basket: ${first!.quantity}.`);
-    const repeats = basket.recurring || read.recurring;
-    if (repeats && !recurring) no('Approved as a one-time purchase, but this starts a repeated charge.');
+    const says = saysRepeats(text, item) ?? saysRepeats(source!.text, item);
+    const repeats = basket.recurring || read.recurring || says !== null;
+    if (repeats && !recurring) no(`Approved as a one-time purchase, but this starts a repeated charge${says ? `: "${says.trim().slice(0, 120)}"` : ''}.`);
     if (!repeats && recurring) no('Approved as a repeated purchase, but this is for one time only.');
   }
 
@@ -104,6 +121,7 @@ export function compare({ text, read }: Seen, approval: Approval, earlier: Seen[
  *  - the learned order address accepts one request per check, and the card, or a token that stands for it, may go nowhere else
  *  - after a payment has left, no other leaves until its outcome is known
  *  - the attempt is on disk before the request leaves, so a restart knows about it
+ * The browser has to come from openSession, or a payment held here leaves when the worker is killed.
  */
 export class Gate {
   /** Set by a click that may pay: which payment attempt was checked, and for how much. */
@@ -128,15 +146,16 @@ export class Gate {
   /** A page allowed the card to be filled, so it may go to the payment company. */
   #cardAllowed = false;
   readonly approval: Approval;
-  readonly journal: string;
+  readonly journal: Journal;
   /** Why the last check said no. */
   problems: string[] = [];
+  /** The last thing that spoke against buying, until a check finds nothing wrong. A later page that says too little does not replace it. */
+  against: string[] = [];
 
-  private constructor(page: Page, approval: Approval, journal: string, payment: Payment, known: Seen[]) { for (const k of known) for (const reads of [this.#reads, this.#secondReads]) reads.set(k.text, Promise.resolve(k.read)); this.#payment = payment; this.#page = page; this.approval = approval; this.journal = journal; }
+  private constructor(page: Page, approval: Approval, journal: Journal, payment: Payment, known: Seen[]) { for (const k of known) for (const reads of [this.#reads, this.#secondReads]) reads.set(k.text, Promise.resolve(k.read)); this.#payment = payment; this.#page = page; this.approval = approval; this.journal = journal; }
 
-  static async open(page: Page, approval: Approval, journal: string, payment: Payment, known: Seen[] = []) {
+  static async open(page: Page, approval: Approval, journal: Journal, payment: Payment, known: Seen[] = []) {
     const gate = new Gate(page, approval, journal, payment, known);
-    mkdirSync(dirname(journal), { recursive: true });
     page.on('response', (r) => {
       let first = r.request();
       for (let from = first.redirectedFrom(); from; from = from.redirectedFrom()) first = from;
@@ -191,43 +210,34 @@ export class Gate {
   /** Put the payment on disk before it goes. False if it may not go. */
   #leave(approved: { attempt: number; totalCents: number }) {
     if (this.#maybe) return true; // Same click, already on disk.
-    if (this.pending() || this.ordered() || !this.#claim(approved.attempt)) return false;
+    if (!this.journal.send(approved.attempt, approved.totalCents)) return false;
     this.#sent = true;
     this.#answers.clear();
-    this.#write({ event: 'payment_sent', totalCents: approved.totalCents });
     return true;
   }
 
-  #write(e: Omit<Entry, 'at'>) { appendFileSync(this.journal, JSON.stringify({ at: new Date().toISOString(), ...e }) + '\n', { flush: true }); }
-
-  #entries() { return readJournal(this.journal); }
-
-  #attempts() { return this.#entries().filter((e) => e.event === 'payment_sent').length; }
-
-  /** Creating this file succeeds once per attempt, so a check made before another payment is worth nothing after it. */
-  #claim(attempt: number) {
-    try { closeSync(openSync(`${this.journal}.payment-${attempt}`, 'wx')); return true; } catch (e) {
-      if ((e as NodeJS.ErrnoException).code === 'EEXIST') return false;
-      throw e;
-    }
-  }
-
-  sentAt() { return this.#entries().findLast((e) => e.event === 'payment_sent')?.at ?? null; }
-
-  #last() { return this.#entries().at(-1); }
+  sentAt() { return this.journal.last()?.sentAt ?? null; }
 
   /** Was an order stopped since the last click? */
   blocked() { return this.#blocked; }
   /** A payment left the browser and nobody knows yet what became of it. */
-  pending() { return this.#last()?.event === 'payment_sent'; }
-  ordered() { const e = this.#last(); return e?.event === 'ordered' ? { orderId: e.orderId ?? null } : null; }
-  settle(event: 'ordered' | 'not_ordered', orderId: string | null = null) { this.#approved = null; this.#maybe = false; this.#write({ event, orderId }); }
+  pending() { return this.journal.last()?.outcome === null; }
+  ordered() { const p = this.journal.last(); return p?.outcome === 'ordered' ? { orderId: p.orderId } : null; }
+  settle(event: 'ordered' | 'not_ordered', orderId: string | null = null) { this.#approved = null; this.#maybe = false; this.journal.settle(event, orderId); }
 
   /** A page that is word for word one from the learning run does not need reading again. The approval is still compared. */
   #read(text: string, again = false): Promise<Seen> {
     const reads = again ? this.#secondReads : this.#reads;
     if (!reads.has(text)) reads.set(text, readCheckout(text, again));
     return reads.get(text)!.then((read) => ({ text, read }), (e) => { reads.delete(text); throw e; });
+  }
+
+  /** Earlier pages, latest first, up to the sixth that nobody has read yet. A checkout on one page can pass through a dozen states. None is left out in between, because it might show another basket. */
+  #lookBack(text: string, again: boolean) {
+    const earlier = this.#trail.filter((t) => t !== text);
+    let unread = 0;
+    const end = earlier.findIndex((t) => !(again ? this.#secondReads : this.#reads).has(t) && ++unread > 5);
+    return end < 0 ? earlier : earlier.slice(0, end);
   }
 
   /** What speaks against buying what this page shows. `paying`: money may move next, so two models have to agree that nothing does. */
@@ -238,7 +248,7 @@ export class Gate {
       const judge = async (again: boolean) => {
         const now = await this.#read(text, again);
         const problems = compare(now, this.approval);
-        return problems.some((p) => p.missing) ? compare(now, this.approval, await Promise.all(this.#trail.filter((t) => t !== text).slice(0, 5).map((t) => this.#read(t, again)))) : problems;
+        return problems.some((p) => p.missing) ? compare(now, this.approval, await Promise.all(this.#lookBack(text, again).map((t) => this.#read(t, again)))) : problems;
       };
       const problems = await judge(false);
       return problems.length || !paying ? problems : await judge(true);
@@ -256,10 +266,16 @@ export class Gate {
     return { totalCents: toCents((await this.#read(text)).read.total)! };
   }
 
+  #note(problems: Problem[]) {
+    const against = problems.filter((p) => !p.missing).map((p) => p.message);
+    if (against.length || !problems.length) this.against = against;
+  }
+
   /** May the card be filled in here? Reasons why not. What the page does not say yet can wait until the order is placed. */
   async check(): Promise<string[]> {
     const problems = await this.#problems(await pageText(this.#page));
     this.#cardAllowed = problems.every((p) => p.missing);
+    this.#note(problems);
     return (this.problems = problems.filter((p) => !p.missing).map((p) => p.message));
   }
 
@@ -274,9 +290,10 @@ export class Gate {
     this.#refused = false;
     const text = await pageText(this.#page);
     if (!this.#cardAllowed || !mayPay) { this.#trail = [text, ...this.#trail.filter((t) => t !== text)]; return; }
-    const attempt = this.#attempts() + 1;
+    const attempt = (this.journal.last()?.attempt ?? 0) + 1; // A check made before another payment is worth nothing after it.
     const problems = await this.#problems(text, true);
     this.problems = problems.map((p) => p.message);
+    this.#note(problems);
     this.#trail = [text, ...this.#trail.filter((t) => t !== text)];
     if (problems.length || terms(await pageText(this.#page)) !== terms(text)) { this.#refused = true; return; }
     this.#approved = { attempt, totalCents: toCents((await this.#read(text)).read.total)! };
@@ -317,20 +334,15 @@ export class Gate {
     return 'unclear';
   }
 
-  #ordersOfOtherPurchases() {
-    const dir = dirname(this.journal);
-    return new Set(readdirSync(dir).filter((f) => f.endsWith('.jsonl') && f !== basename(this.journal)).flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/"orderId":"([^"]+)"/g)].map((m) => m[1])));
-  }
-
   /**
    * Is the lost payment's order on any of these pages? It has to be for the same thing and the same total, placed since
    * the payment left, and not belong to another purchase. If two orders fit, nobody can tell which it is.
    */
   async findOrder(pages: string[]): Promise<string | null> {
-    const sent = this.#last();
-    if (sent?.event !== 'payment_sent') return null;
-    const since = Date.parse(sent.at) - 2 * 60_000; // Stores often show minutes only, and clocks differ.
-    const taken = this.#ordersOfOtherPurchases();
+    const sent = this.journal.last();
+    if (sent?.outcome !== null) return null;
+    const since = Date.parse(sent.sentAt) - 2 * 60_000; // Stores often show minutes only, and clocks differ.
+    const taken = this.journal.ordersOfOtherPurchases();
     const found = new Set<string>();
     for (const page of pages) for (const o of (await readOrders(page)).orders) {
       const placed = o.placed ? Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(o.placed) ? o.placed : `${o.placed}Z`) : NaN;

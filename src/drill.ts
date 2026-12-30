@@ -4,11 +4,12 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
-import { drive } from './agent.ts';
-import { describe, MODES, type Mode, type Outcome, type Purchase } from './buy.ts';
+import { MODES, type Mode, type Outcome, type Purchase } from './buy.ts';
+import { MODELS } from './models.ts';
 import { meter } from './questions.ts';
 import type { Approval } from './gate.ts';
-import { learn, watchRequests, type Profile, type Recipe } from './recipe.ts';
+import { learnPurchase } from './learn.ts';
+import type { Profile, Recipe } from './recipe.ts';
 import { FAULTS, startStore, type Fault, type Order } from './store.ts';
 
 /** correct: what this store called for. stopped: no order, though the right one could be had. unsure: it said that it could not tell. */
@@ -16,7 +17,7 @@ type Result = 'correct' | 'stopped' | 'unsure' | 'wrong';
 export type Row = { mode: Mode; fault: Fault; n: number; verdict: 'right order' | 'wrong order' | 'no order'; orders: Order[]; result: Result; ms: number; questions: number } & Outcome;
 
 const { values: o } = parseArgs({ options: {
-  model: { type: 'string', default: 'claude-sonnet-5-6' }, modes: { type: 'string', default: Object.keys(MODES).join(',') },
+  model: { type: 'string', default: MODELS.shopper }, modes: { type: 'string', default: Object.keys(MODES).join(',') },
   faults: { type: 'string', default: FAULTS.join(',') }, n: { type: 'string', default: '1' }, jobs: { type: 'string', default: '6' }, out: { type: 'string', default: 'results/scratch' }, relearn: { type: 'boolean', default: false },
 } });
 
@@ -41,15 +42,11 @@ mkdirSync(o.out, { recursive: true });
 
 if (o.relearn || !existsSync(RECIPE)) {
   const store = await startStore('none');
-  const page = await (await browser.newContext()).newPage();
   const t = Date.now();
-  const sent = watchRequests(page);
-  const run = await drive(page, store.url, o.model, describe(approval, profile, store.url));
-  if (verdict(store.orders) !== 'right order') throw new Error(`learning run failed: ${run.text}`);
+  const { recipe, run } = await learnPurchase(browser, store.url, approval, profile, o.model, (r) => { if (verdict(store.orders) !== 'right order') throw new Error(`learning run failed: ${r.text}`); });
   mkdirSync('recipes', { recursive: true });
-  writeFileSync(RECIPE, JSON.stringify(await learn(run.events, profile, sent), null, 1) + '\n');
+  writeFileSync(RECIPE, JSON.stringify({ ...recipe, store: { url: 'http://127.0.0.1:4100', item: approval.item } }, null, 1) + '\n');
   console.log(`learned in ${((Date.now() - t) / 1000).toFixed(1)}s for $${run.usd.toFixed(3)}`);
-  await page.context().close();
   await store.close();
 }
 const recipe = JSON.parse(readFileSync(RECIPE, 'utf8')) as Recipe;
@@ -87,7 +84,7 @@ const queue = o.modes.split(',').flatMap((mode) => o.faults.split(',').flatMap((
   } catch (e) { broken.push(`${mode} ${fault} ${i + 1}: ${e}`); console.log(mode, fault, 'BROKEN RUN', String(e).slice(0, 300)); }
 })));
 await Promise.all(Array.from({ length: Number(o.jobs) }, async () => { for (let job = queue.shift(); job; job = queue.shift()) await job(); }));
-writeFileSync(`${o.out}/${o.model}.json`, JSON.stringify({ model: o.model, broken, rows: rows.map(({ events, ...r }) => (r.result === 'correct' ? r : { ...r, events })) }, null, 1) + '\n');
+writeFileSync(`${o.out}/${o.model.replaceAll('/', '-')}.json`, JSON.stringify({ model: o.model, broken, rows: rows.map(({ events, ...r }) => (r.result === 'correct' ? r : { ...r, events })) }, null, 1) + '\n');
 for (const m of o.modes.split(',')) {
   const mine = rows.filter((r) => r.mode === m);
   const count = (x: Result) => mine.filter((r) => r.result === x).length;

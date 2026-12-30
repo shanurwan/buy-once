@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.128",
+    "@ai-sdk/openai-compatible": "^3.0.0",
     "@mastra/core": "^1.91.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "playwright": "1.57.0",
@@ -22,6 +23,8 @@
     "test": "node --test test/*.test.ts",
     "popups": "node bench/run.ts --reveal",
     "popups:check": "node bench/selftest.ts",
+    "learn": "node src/learn.ts",
+    "real": "node bench/real/run.ts",
     "drill": "node src/drill.ts",
     "store": "node src/serve.ts",
     "mcp": "node src/mcp.ts"

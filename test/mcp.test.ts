@@ -28,7 +28,7 @@ async function connect(store: Store, person: Person, home = newHome()) {
   const quote = async () => (await call('quote', grinder)).match(/Quote id: (\S+)/)![1]!;
   return { asked, call, quote, home, pid: () => transport.pid!, close: () => client.close() };
 }
-const grinder = { item: 'Hand grinder', quantity: 1, subscription: false };
+const grinder = { store: 'northfold', item: 'Hand grinder', quantity: 1, subscription: false };
 
 async function shop(fault: Fault, person: Person, work: (t: Awaited<ReturnType<typeof connect>>, store: Store) => Promise<void>) {
   const store = await startStore(fault);
@@ -47,6 +47,12 @@ test('quote, yes, buy: the person sees the real basket and gets one order', () =
   assert.match(t.asked[0]!, /1 x Hand grinder, one-time purchase\nTotal \$54\.00[\s\S]*Ship to Sam Reed, 12 Hill St/);
   assert.match(await t.call('order_status', { quote_id }), /Ordered\. Order NF-1041/);
   assert.equal(store.orders[0]!.totalCents, 5400);
+}));
+
+test('it says which stores it knows, and quotes for no other', () => shop('none', 'yes', async (t, store) => {
+  assert.match(await t.call('stores', {}), /^northfold: Hand grinder, at http/m);
+  assert.match(await t.call('quote', { ...grinder, store: 'somewhere-else' }), /no learned store called somewhere-else/);
+  assert.equal(store.orders.length, 0);
 }));
 
 test('one yes buys once, however often the agent calls buy', () => shop('none', 'yes', async (t, store) => {

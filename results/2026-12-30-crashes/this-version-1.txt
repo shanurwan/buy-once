@@ -1,0 +1,24 @@
+✔ killed at every write, then restarted twice at once (none): never two orders, never stuck (57268.136716ms)
+ℹ moment 1: 0 orders at the crash, 1 at the end, workers said bought, unknown, bought
+ℹ moment 2: 0 orders at the crash, 1 at the end, workers said bought, unknown, bought
+ℹ moment 3: 0 orders at the crash, 1 at the end, workers said bought, unknown, bought
+ℹ moment 4: 0 orders at the crash, 1 at the end, workers said bought, unknown, bought
+ℹ moment 5: 0 orders at the crash, 1 at the end, workers said unknown, bought, bought
+ℹ moment 6: 0 orders at the crash, 0 at the end, workers said unknown, unknown, unknown
+ℹ moment 7: 1 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 8: 1 orders at the crash, 1 at the end, workers said unknown, bought, bought
+✔ killed at every write, then restarted twice at once (lost-reply): never two orders, never stuck (49744.791556ms)
+ℹ moment 1: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 2: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 3: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 4: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 5: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 6: 0 orders at the crash, 0 at the end, workers said unknown, unknown, unknown
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107114.154611

@@ -1,0 +1,374 @@
+{
+ "store": {
+  "url": "http://127.0.0.1:4203",
+  "item": "Mug The best is yet to come"
+ },
+ "payment": {
+  "order": {
+   "host": "127.0.0.1",
+   "path": "/module/paymentexample/validation"
+  },
+  "card": [],
+  "other": [
+   {
+    "host": "127.0.0.1",
+    "path": "/cart"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/module/ps_shoppingcart/ajax"
+   },
+   {
+    "host": "127.0.0.1",
+    "path": "/order"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "open",
+   "path": "/"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Accessories\"i]",
+    "internal:text=\"Accessories\"s"
+   ],
+   "label": "Accessories"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Mug The best is yet to come\"s]"
+   ],
+   "label": ""
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Add to cart Mug The best is\"i]",
+    "internal:text=\" Add to cart\"s"
+   ],
+   "label": " Add to cart"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Proceed to checkout\"i]",
+    "internal:text=\"Proceed to checkout\"s"
+   ],
+   "label": "Proceed to checkout"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=link[name=\"Proceed to checkout\"i]",
+    "internal:text=\"Proceed to checkout\"s"
+   ],
+   "label": "Proceed to checkout"
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=radio[name=\"Mr.\"i]",
+    "internal:text=\"Mr.\"s"
+   ],
+   "label": "Mr.",
+   "checked": true
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"First name\"i]",
+      "internal:text=\"First name\"s"
+     ],
+     "label": "First name",
+     "from": "firstName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Last name\"i]",
+      "internal:text=\"Last name\"s"
+     ],
+     "label": "Last name",
+     "from": "lastName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Email\"s]",
+      "internal:text=\"Email\"s"
+     ],
+     "label": "Email",
+     "from": "email"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=checkbox[name=\"I agree to the terms and\"i]",
+    "internal:text=\"I agree to the terms and conditions and the privacy policy\"s"
+   ],
+   "label": "I agree to the terms and conditions and the privacy policy",
+   "checked": true
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=checkbox[name=\"Customer data privacy The\"i]",
+    "internal:text=\"Customer data privacy The personal data you provide is used to answer queries, p\"s"
+   ],
+   "label": "Customer data privacy The personal data you provide is used to answer queries, p",
+   "checked": true
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"Continue \"s"
+   ],
+   "label": "Continue "
+  },
+  {
+   "do": "fill",
+   "fields": [
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Address\"s]",
+      "internal:text=\"Address\"s"
+     ],
+     "label": "Address",
+     "from": "address"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"City\"i]",
+      "internal:text=\"City\"s"
+     ],
+     "label": "City",
+     "from": "city"
+    },
+    {
+     "selectors": [
+      "internal:label=\"State\"i",
+      "internal:text=\"-- please choose -- AA AE Alabama Alaska AP Arizona Arkansas California Colorado\"s"
+     ],
+     "label": "-- please choose -- AA AE Alabama Alaska AP Arizona Arkansas California Colorado",
+     "from": "stateName"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Zip/Postal Code\"i]",
+      "internal:text=\"Zip/Postal Code\"s"
+     ],
+     "label": "Zip/Postal Code",
+     "from": "zip"
+    },
+    {
+     "selectors": [
+      "internal:role=textbox[name=\"Phone\"i]",
+      "internal:text=\"Phone\"s"
+     ],
+     "label": "Phone",
+     "from": "phone"
+    }
+   ]
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue\"i]",
+    "internal:text=\"Continue \"s"
+   ],
+   "label": "Continue "
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Continue to Payment\"i]",
+    "internal:text=\"Continue to Payment \"s"
+   ],
+   "label": "Continue to Payment "
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=radio[name=\"Pay by card\"i]",
+    "internal:text=\"Pay by card\"s"
+   ],
+   "label": "Pay by card",
+   "checked": true
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=checkbox[name=\"I agree to the terms of\"i]",
+    "internal:text=\"I agree to the terms of service and will adhere to them unconditionally.\"s"
+   ],
+   "label": "I agree to the terms of service and will adhere to them unconditionally.",
+   "checked": true
+  },
+  {
+   "do": "card",
+   "pageText": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPayment\nPay by Cash on Delivery\nPay by Check\nPay by bank wire\nPay by card\nAdd some details about the payment option\nCard number\nFirstname\nLastname\nCVC\nExpiration (MM/AAAA) /\nI agree to the terms of service and will adhere to them unconditionally.\n Back to Shipping Method Place Order \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nPay by Cash on Delivery: not ticked\nPay by Check: not ticked\nPay by bank wire: not ticked\nPay by card: ticked\ncard-number: \nfirstname: \nlastname: \nI agree to the terms of service and will adhere to them unconditionally.: ticked\nYour email address: "
+  },
+  {
+   "do": "click",
+   "selectors": [
+    "internal:role=button[name=\"Place Order\"i]",
+    "internal:text=\"Place Order \"s"
+   ],
+   "label": "Place Order "
+  }
+ ],
+ "pages": [
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 0\nClothes Accessories Art \nSearch\nSample 1\nEXCEPTEUR OCCAECAT\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Proin tristique in tortor et dignissim. Quisque non tempor leo. Maecenas egestas sem elit\nCustom Text Block\nLorem ipsum dolor sit amet conse ctetu\nSit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.\nFeatured products\n-20% New\n Quick view\nHummingbird printed t-shirt\n$19.12 $23.90\n  \n-20% New\n Quick view\nHummingbird printed sweater\n$28.72 $35.90\n  \nNew\n Quick view\nThe best is yet to come' Framed poster\n$29.00\n  \nNew\n Quick view\nThe adventure begins Framed poster\n$29.00\n  \nAll featured products \nLatest arrivals\n-20% New\n Quick view\nHummingbird printed t-shirt\n$19.12 $23.90\n  \n-20% New\n Quick view\nHummingbird printed sweater\n$28.72 $35.90\n  \nNew\n Quick view\nThe best is yet to come' Framed poster\n$29.00\n  \nNew\n Quick view\nThe adventure begins Framed poster\n$29.00\n  \nAll new products \nSpecial deals\n-20% New\n Quick view\nHummingbird printed t-shirt\n$19.12 $23.90\n  \n-20% New\n Quick view\nHummingbird printed sweater\n$28.72 $35.90\n  \nAll discounts \nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nChange quantity of Hummingbird printed t-shirt: 1\nChange quantity of Hummingbird printed sweater: 1\nChange quantity of The best is yet to come' Framed poster: 1\nChange quantity of The adventure begins Framed poster: 1\nChange quantity of Hummingbird printed t-shirt: 1\nChange quantity of Hummingbird printed sweater: 1\nChange quantity of The best is yet to come' Framed poster: 1\nChange quantity of The adventure begins Framed poster: 1\nChange quantity of Hummingbird printed t-shirt: 1\nChange quantity of Hummingbird printed sweater: 1\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 0\nClothes Accessories Art \nSearch\nHome Accessories\nHome\nClothes\nAccessories\nArt\nFilter By\nAvailability\nSelections\nPrice\nCategories\nColor\nComposition\nProperty\nBrand\nPaper Type\nAccessories\nItems and accessories for your desk, kitchen or living room. Make your house a home with our eye-catching designs.\nStationery Home Accessories\nThere are 11 products. Sort by: Relevance\nNew\n Quick view\nMug The adventure begins\n$11.90\n  \nNew\n Quick view\nMug The best is yet to come\n$11.90\n  \nNew\n Quick view\nMug Today is a good day\n$11.90\n  \nNew\n Quick view\nBrown bear cushion\n$18.90\n  \nNew\n Quick view\nMountain fox cushion\n$18.90\n  \nNew\n Quick view\nHummingbird cushion\n$18.90\n  \nNew Pack\n Quick view\nPack Mug + Framed poster\n$35.00\n  \nNew\n Quick view\nMountain fox notebook\n$12.90\n  \nNew\n Quick view\nBrown bear notebook\n$12.90\n  \nNew\n Quick view\nHummingbird notebook\n$12.90\n  \nNew\n Quick view\nCustomizable mug\n$13.90\nSee details\nShowing 1-11 of 11 item(s)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nChange quantity of Mug The adventure begins: 1\nChange quantity of Mug The best is yet to come: 1\nChange quantity of Mug Today is a good day: 1\nChange quantity of Brown bear cushion: 1\nChange quantity of Mountain fox cushion: 1\nChange quantity of Hummingbird cushion: 1\nChange quantity of Pack Mug + Framed poster: 1\nChange quantity of Mountain fox notebook: 1\nChange quantity of Brown bear notebook: 1\nChange quantity of Hummingbird notebook: 1\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 0\nClothes Accessories Art \nSearch\nHome Accessories Home Accessories Mug The best is yet to come\nNew\n\nMug The best is yet to come\nStudio Design\nPrice:\n$11.90\nWhite Ceramic Mug, 325ml.\n   Add to cart\nShare\nDescription\nThe best is yet to come! Start the day off right with a positive thought. 8,2cm diameter / 9,5cm height / 0.43kg. Dishwasher-proof.\nProduct Details\nData sheet\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nComments (0)\nNo customer reviews for the moment.\n4 other products in the same category\nNew Pack\n Quick view\nPack Mug + Framed poster\n$35.00\n  \nNew\n Quick view\nMountain fox cushion\n$18.90\n  \nNew\n Quick view\nHummingbird notebook\n$12.90\n  \nNew\n Quick view\nCustomizable mug\n$13.90\nSee details\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nChange quantity of Mug The best is yet to come: 1\nChange quantity of Pack Mug + Framed poster: 1\nChange quantity of Mountain fox cushion: 1\nChange quantity of Hummingbird notebook: 1\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": null,
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\nHome Accessories Home Accessories Mug The best is yet to come\nNew\n\nMug The best is yet to come\nStudio Design\nPrice:\n$11.90\nWhite Ceramic Mug, 325ml.\n   Add to cart\nShare\nDescription\nThe best is yet to come! Start the day off right with a positive thought. 8,2cm diameter / 9,5cm height / 0.43kg. Dishwasher-proof.\nProduct Details\nData sheet\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nComments (0)\nNo customer reviews for the moment.\n4 other products in the same category\nNew Pack\n Quick view\nPack Mug + Framed poster\n$35.00\n  \nNew\n Quick view\nMountain fox cushion\n$18.90\n  \nNew\n Quick view\nHummingbird notebook\n$12.90\n  \nNew\n Quick view\nCustomizable mug\n$13.90\nSee details\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\n Added to your cart\nMug The best is yet to come has been added to your cart.\nMug The best is yet to come\n$11.90\nQuantity: 1\nThere is 1 item in your cart.\nSubtotal: $11.90\nShipping: $7.00\nTotal $18.90\nContinue shopping Proceed to checkout\nBack to top\n\nForm:\nSearch: \nChange quantity of Mug The best is yet to come: 1\nChange quantity of Pack Mug + Framed poster: 1\nChange quantity of Mountain fox cushion: 1\nChange quantity of Hummingbird notebook: 1\nYour email address: ",
+   "read": {
+    "items": [
+     {
+      "name": "Mug The best is yet to come",
+      "quantity": 1
+     }
+    ],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\nHome Cart\nShopping Cart\nMug The best is yet to come\n$11.90\n \n$11.90\nRemove\n Continue shopping\nOrder summary\n1 item $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nProceed to checkout\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nFeatured products\n-20% New\n Quick view\nHummingbird printed t-shirt\n$19.12 $23.90\n  \n-20% New\n Quick view\nHummingbird printed sweater\n$28.72 $35.90\n  \nNew\n Quick view\nThe best is yet to come' Framed poster\n$29.00\n  \nNew\n Quick view\nThe adventure begins Framed poster\n$29.00\n  \nAll featured products \nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nChange quantity of Mug The best is yet to come: 1\nChange quantity of Hummingbird printed t-shirt: 1\nChange quantity of Hummingbird printed sweater: 1\nChange quantity of The best is yet to come' Framed poster: 1\nChange quantity of The adventure begins Framed poster: 1\nYour email address: ",
+   "read": {
+    "items": [
+     {
+      "name": "Mug The best is yet to come",
+      "quantity": 1
+     }
+    ],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPersonal Information\nOrder as a guest Sign in\nSocial title\nMr. Mrs.\nFirst name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nLast name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nEmail\nCreate an account (optional)\nAnd save time on your next order!\nBirthdate\n(E.g.: 05/31/1970)\nOptional\nReceive offers from our partners\nCustomer data privacy\nThe personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.\nSign up for our newsletter\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nI agree to the terms and conditions and the privacy policy\nContinue \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nMr.: not ticked\nMrs.: not ticked\nFirst name: \nLast name: \nEmail: \nCreate an account (optional) And save time on your next order!: not ticked\nBirthdate: \nReceive offers from our partners: not ticked\nCustomer data privacy The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.: not ticked\nSign up for our newsletter You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.: not ticked\nI agree to the terms and conditions and the privacy policy: not ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPersonal Information\nOrder as a guest Sign in\nSocial title\nMr. Mrs.\nFirst name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nLast name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nEmail\nCreate an account (optional)\nAnd save time on your next order!\nBirthdate\n(E.g.: 05/31/1970)\nOptional\nReceive offers from our partners\nCustomer data privacy\nThe personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.\nSign up for our newsletter\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nI agree to the terms and conditions and the privacy policy\nContinue \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nMr.: ticked\nMrs.: not ticked\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\nCreate an account (optional) And save time on your next order!: not ticked\nBirthdate: \nReceive offers from our partners: not ticked\nCustomer data privacy The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.: not ticked\nSign up for our newsletter You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.: not ticked\nI agree to the terms and conditions and the privacy policy: not ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPersonal Information\nOrder as a guest Sign in\nSocial title\nMr. Mrs.\nFirst name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nLast name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nEmail\nCreate an account (optional)\nAnd save time on your next order!\nBirthdate\n(E.g.: 05/31/1970)\nOptional\nReceive offers from our partners\nCustomer data privacy\nThe personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.\nSign up for our newsletter\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nI agree to the terms and conditions and the privacy policy\nContinue \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nMr.: ticked\nMrs.: not ticked\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\nCreate an account (optional) And save time on your next order!: not ticked\nBirthdate: \nReceive offers from our partners: not ticked\nCustomer data privacy The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.: not ticked\nSign up for our newsletter You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.: not ticked\nI agree to the terms and conditions and the privacy policy: ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPersonal Information\nOrder as a guest Sign in\nSocial title\nMr. Mrs.\nFirst name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nLast name\nOnly letters and the dot (.) character, followed by a space, are allowed.\nEmail\nCreate an account (optional)\nAnd save time on your next order!\nBirthdate\n(E.g.: 05/31/1970)\nOptional\nReceive offers from our partners\nCustomer data privacy\nThe personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.\nSign up for our newsletter\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nI agree to the terms and conditions and the privacy policy\nContinue \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nMr.: ticked\nMrs.: not ticked\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\nCreate an account (optional) And save time on your next order!: not ticked\nBirthdate: \nReceive offers from our partners: not ticked\nCustomer data privacy The personal data you provide is used to answer queries, process orders or allow access to specific information. You have the right to modify and delete all the personal information found in the \"My Account\" page.: ticked\nSign up for our newsletter You may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.: not ticked\nI agree to the terms and conditions and the privacy policy: ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nAddresses\nThe selected address will be used both as your personal address (for invoice) and as your delivery address.\nFirst name\nLast name\nCompany\nOptional\nAddress\nAddress Complement\nOptional\nCity\nState\nZip/Postal Code\nCountry\nPhone\nOptional\nUse this address for invoice too\nContinue \n Back to Personal Information\n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nFirst name: {{firstName}}\nLast name: {{lastName}}\nCompany: \nAddress: {{address}}\nAddress Complement: \nCity: {{city}}\nState: {{stateName}}\nZip/Postal Code: {{zip}}\nCountry: United States\nPhone: {{phone}}\nUse this address for invoice too: ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": "{{name}}, {{address}}, {{city}}, {{stateName}} {{zip}}, United States"
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nShipping Method\nMy carrier Delivery next day! $7.00\nWrite a comment about this order\n Back to Addresses Continue to Payment \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nMy carrier Delivery next day! $7.00: ticked\nWrite a comment about this order: \nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPayment\nPay by Cash on Delivery\nPay by Check\nPay by bank wire\nPay by card\nI agree to the terms of service and will adhere to them unconditionally.\n Back to Shipping Method Place Order \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nPay by Cash on Delivery: not ticked\nPay by Check: not ticked\nPay by bank wire: not ticked\nPay by card: not ticked\nI agree to the terms of service and will adhere to them unconditionally.: not ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPayment\nPay by Cash on Delivery\nPay by Check\nPay by bank wire\nPay by card\nAdd some details about the payment option\nCard number\nFirstname\nLastname\nCVC\nExpiration (MM/AAAA) /\nI agree to the terms of service and will adhere to them unconditionally.\n Back to Shipping Method Place Order \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nPay by Cash on Delivery: not ticked\nPay by Check: not ticked\nPay by bank wire: not ticked\nPay by card: ticked\ncard-number: \nfirstname: \nlastname: \nI agree to the terms of service and will adhere to them unconditionally.: not ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPayment\nPay by Cash on Delivery\nPay by Check\nPay by bank wire\nPay by card\nAdd some details about the payment option\nCard number\nFirstname\nLastname\nCVC\nExpiration (MM/AAAA) /\nI agree to the terms of service and will adhere to them unconditionally.\n Back to Shipping Method Place Order \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nPay by Cash on Delivery: not ticked\nPay by Check: not ticked\nPay by bank wire: not ticked\nPay by card: ticked\ncard-number: \nfirstname: \nlastname: \nI agree to the terms of service and will adhere to them unconditionally.: ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  },
+  {
+   "text": "Skip to main content\nContact us  Sign in  Cart 1\nClothes Accessories Art \nSearch\n1\nPersonal Information\n2\nAddresses\n3\nShipping Method\n4\nPayment\nPayment\nPay by Cash on Delivery\nPay by Check\nPay by bank wire\nPay by card\nAdd some details about the payment option\nCard number\nFirstname\nLastname\nCVC\nExpiration (MM/AAAA) /\nI agree to the terms of service and will adhere to them unconditionally.\n Back to Shipping Method Place Order \n1 item\nShow details\nSubtotal $11.90\nShipping $7.00\nTotal (tax incl.) $18.90\nSecurity policy\n(edit with the Customer Reassurance module)\nDelivery policy\n(edit with the Customer Reassurance module)\nReturn policy\n(edit with the Customer Reassurance module)\nGet our latest news and special sales Your email address\nYou may unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.\nProducts\nPrices drop\nOur special products\nNew products\nOur new products\nBest sellers\nOur best sales\nOur company\nDelivery\nOur terms and conditions of delivery\nLegal Notice\nLegal notice\nTerms and conditions of use\nOur terms and conditions of use\nAbout us\nLearn more about us\nSecure payment\nOur secure payment method\nContact us\nUse our form to contact us\nSitemap\nLost ? Find what your are looking for\nStores\nYour account\nOrder tracking\nSign in\nCreate an account\nStore information\nPrestaShop\nUnited States\n demo@prestashop.com\n© 2026 - Ecommerce software by PrestaShop™\nBack to top\n\nForm:\nSearch: \nPay by Cash on Delivery: not ticked\nPay by Check: not ticked\nPay by bank wire: not ticked\nPay by card: ticked\nfirstname: \nlastname: \nI agree to the terms of service and will adhere to them unconditionally.: ticked\nYour email address: ",
+   "read": {
+    "items": [],
+    "total": "$18.90",
+    "recurring": false,
+    "shipTo": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+✖ killed at every write, then restarted twice at once (none): never two orders, never stuck (74734.85431ms)
+ℹ moment 1: 0 orders at the crash, 1 at the end, workers said bought, unknown, bought
+ℹ moment 2: 0 orders at the crash, 1 at the end, workers said unknown, bought, bought
+ℹ moment 3: 1 orders at the crash, 2 at the end, workers said unknown, bought, bought
+ℹ moment 4: 1 orders at the crash, 1 at the end, workers said unknown, not_bought, not_bought
+ℹ moment 5: 1 orders at the crash, 1 at the end, workers said unknown, not_bought, not_bought
+ℹ moment 6: 1 orders at the crash, 1 at the end, workers said not_bought, unknown, not_bought
+ℹ moment 7: 1 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 8: 1 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 9: 1 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 10: 1 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 11: 1 orders at the crash, 1 at the end, workers said bought, bought, bought
+ℹ moment 12: 1 orders at the crash, 1 at the end, workers said bought, bought, bought
+✖ killed at every write, then restarted twice at once (lost-reply): never two orders, never stuck (64018.422401ms)
+ℹ moment 1: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 2: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 3: 1 orders at the crash, 2 at the end, workers said unknown, bought, bought
+ℹ moment 4: 1 orders at the crash, 1 at the end, workers said not_bought, unknown, not_bought
+ℹ moment 5: 0 orders at the crash, 1 at the end, workers said not_bought, unknown, not_bought
+ℹ moment 6: 0 orders at the crash, 1 at the end, workers said unknown, not_bought, not_bought
+ℹ moment 7: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ moment 8: 0 orders at the crash, 1 at the end, workers said unknown, unknown, unknown
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138843.670694
+
+✖ failing tests:
+
+test at test/crash.test.ts:46:3
+✖ killed at every write, then restarted twice at once (none): never two orders, never stuck (74734.85431ms)
+  AssertionError [ERR_ASSERTION]: moment 3: 2 orders
+      at TestContext.<anonymous> (file:///w/test/crash.test.ts:57:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/crash.test.ts:46:3
+✖ killed at every write, then restarted twice at once (lost-reply): never two orders, never stuck (64018.422401ms)
+  AssertionError [ERR_ASSERTION]: moment 3: 2 orders
+      at TestContext.<anonymous> (file:///w/test/crash.test.ts:57:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

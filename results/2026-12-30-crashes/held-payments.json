@@ -1,0 +1,42 @@
+{
+ "playwright": "1.57.0",
+ "system": "linux",
+ "rows": [
+  {
+   "browser": "chromium",
+   "session": "plain",
+   "killedWhileHolding": 10,
+   "paymentsThatArrived": 10
+  },
+  {
+   "browser": "chromium",
+   "session": "exit",
+   "killedWhileHolding": 10,
+   "paymentsThatArrived": 0
+  },
+  {
+   "browser": "webkit",
+   "session": "plain",
+   "killedWhileHolding": 10,
+   "paymentsThatArrived": 10
+  },
+  {
+   "browser": "webkit",
+   "session": "exit",
+   "killedWhileHolding": 10,
+   "paymentsThatArrived": 0
+  },
+  {
+   "browser": "firefox",
+   "session": "plain",
+   "killedWhileHolding": 10,
+   "paymentsThatArrived": 0
+  },
+  {
+   "browser": "firefox",
+   "session": "exit",
+   "killedWhileHolding": 10,
+   "paymentsThatArrived": 0
+  }
+ ]
+}

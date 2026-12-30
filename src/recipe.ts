@@ -4,9 +4,9 @@ import { carriesCard, type SavedField } from './card.ts';
 import { readCheckout, readOutcome, type Checkout } from './questions.ts';
 
 /** Details that change per buyer are saved as names, never as values. That goes for the text of the pages too. */
-export type Profile = Record<'email' | 'name' | 'address' | 'city' | 'state' | 'zip', string>;
+export type Profile = Record<'email' | 'name' | 'address' | 'city' | 'state' | 'zip', string> & { phone?: string };
 export const DETAILS = {
-  email: (p) => p.email, name: (p) => p.name, address: (p) => p.address, city: (p) => p.city, state: (p) => p.state, zip: (p) => p.zip,
+  email: (p) => p.email, name: (p) => p.name, address: (p) => p.address, city: (p) => p.city, state: (p) => p.state, zip: (p) => p.zip, phone: (p) => p.phone ?? '',
   firstName: (p) => p.name.split(' ')[0]!, lastName: (p) => p.name.split(' ').slice(1).join(' '), stateName: (p) => STATES[p.state] ?? p.state, cityStateZip: (p) => `${p.city}, ${p.state} ${p.zip}`,
 } satisfies Record<string, (p: Profile) => string>;
 export type Detail = keyof typeof DETAILS;
@@ -23,7 +23,8 @@ export type Address = { host: string; path: string; shared?: boolean };
 export type Payment = { order: Address; card: Address[]; /** Everything else the store was sent while learning. */ other: Address[] };
 /** `pages`: what the small model read on each page on the way, so that it need not read an unchanged page again. */
 export type Known = { text: string; read: Checkout };
-export type Recipe = { payment: Payment; steps: Step[]; pages: Known[] };
+/** `store`: where this was learned and what was bought there. */
+export type Recipe = { store?: { url: string; item: string }; payment: Payment; steps: Step[]; pages: Known[] };
 
 export const addressOf = (url: string): Address => {
   const { hostname, pathname } = new URL(url);
@@ -56,8 +57,11 @@ export const withoutDetails = (text: string, p: Profile) => byLength(p).reduce((
 export const withDetails = (text: string, p: Profile) => text.replace(/\{\{(\w+)\}\}/g, (all, k: string) => (k in DETAILS ? DETAILS[k as Detail](p) : all));
 export const pageFor = ({ text, read }: Known, p: Profile, change = withDetails): Known => ({ text: change(text, p), read: { ...read, shipTo: read.shipTo && change(read.shipTo, p) } });
 
-/** Turn one successful purchase by the model into steps that code can repeat. */
-export async function learn(events: Event[], profile: Profile, sent: Sent[]): Promise<Recipe> {
+/**
+ * Turn one successful purchase by the model into steps that code can repeat. `contradicts`: does a page, as it was read,
+ * speak against what was bought? Then the small model probably misread it, and the other one reads it again.
+ */
+export async function learn(events: Event[], profile: Profile, sent: Sent[], contradicts?: (page: Known) => boolean): Promise<Recipe> {
   let steps: Step[] = [];
   const nothing = (why: string) => new Error(`${why}, so there is nothing to learn`);
   const useful = events.filter((e) => !/^(Error|Refused)/.test(e.output));
@@ -69,16 +73,19 @@ export async function learn(events: Event[], profile: Profile, sent: Sent[]): Pr
   for (const e of clicks) if (requests(e).length && (await readOutcome(e.output)).outcome === 'ordered') { pay = e; break; }
   if (!card || !pay) throw nothing('the purchase did not end with a payment');
 
-  const known = (Object.keys(DETAILS) as Detail[]).map((k) => [k, DETAILS[k](profile)] as const);
+  const known = (Object.keys(DETAILS) as Detail[]).map((k) => [k, DETAILS[k](profile)] as const).filter(([, v]) => v);
+  /** A button that did nothing, because something was missing, and was used again later. Only the last time counts. */
+  const inVain = (e: Event) => e.tool === 'browser_click' && e.idle && e.checked === undefined && useful.some((x) => x.tool === 'browser_click' && x.startedAt > e.startedAt && x.startedAt <= pay.startedAt && x.targets?.[0]?.selectors[0] === e.targets?.[0]?.selectors[0]);
   for (const e of useful) {
     if (e.startedAt > pay.startedAt) break;
+    if (inVain(e)) continue;
     if (e.tool === 'browser_navigate') {
-      const { pathname } = new URL((e.input as { url: string }).url);
+      const { pathname, search } = new URL((e.input as { url: string }).url);
       if (pathname === '/') steps = []; // The model started over, so what came before was a detour.
-      steps.push({ do: 'open', path: pathname });
+      steps.push({ do: 'open', path: pathname + search });
     } else if (e.tool === 'browser_click') steps.push({ do: 'click', ...e.targets![0]!, ...(e.checked === undefined ? {} : { checked: e.checked }) });
     else if (e.tool === 'browser_fill') {
-      const fields = (e.input as { fields: { value: string }[] }).fields.flatMap(({ value }, i) => {
+      const fields = (e.input as { fields: { value: string }[] }).fields.slice(0, e.filled).flatMap(({ value }, i) => {
         if (value === '') return [];
         const from = known.find(([, v]) => v === value)?.[0];
         if (!from && known.some(([k, v]) => k !== 'state' && value.includes(v))) throw nothing(`a field was filled with several details at once (${e.targets![i]!.label})`);
@@ -97,6 +104,10 @@ export async function learn(events: Event[], profile: Profile, sent: Sent[]): Pr
   const shared = sent.some((s) => s.at < card.startedAt && sameAddress(s.address, order.address));
   const others = (secret: boolean) => sent.filter((s) => s.secret === secret && !sameAddress(s.address, order.address)).map((s) => s.address).filter((a, i, all) => all.findIndex((b) => sameAddress(a, b)) === i);
   const texts = [...new Set(useful.filter((e) => e.startedAt <= pay.startedAt && e.pageText).map((e) => e.pageText!))];
-  const pages = await Promise.all(texts.map(async (text) => pageFor({ text, read: await readCheckout(text) }, profile, withoutDetails)));
+  const pages = await Promise.all(texts.map(async (text) => {
+    let page = { text, read: await readCheckout(text) };
+    if (contradicts?.(page)) page = { text, read: await readCheckout(text, true) };
+    return pageFor(page, profile, withoutDetails);
+  }));
   return { payment: { order: { ...order.address, ...(shared ? { shared } : {}) }, card: others(true), other: others(false) }, steps, pages };
 }

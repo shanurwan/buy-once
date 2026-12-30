@@ -9,9 +9,11 @@ import { after, before, test } from 'node:test';
 import { chromium, type Browser } from 'playwright';
 import { andSettle } from '../src/browser.ts';
 import { fillCard } from '../src/card.ts';
+import { openSession } from '../src/exit.ts';
+import { Journal } from '../src/journal.ts';
 import { pageText, picture, snapshot } from '../src/page.ts';
 import { lock } from '../src/lock.ts';
-import { compare, Gate, showsAddress, toCents, totals, type Approval } from '../src/gate.ts';
+import { compare, Gate, saysRepeats, showsAddress, toCents, totals, type Approval } from '../src/gate.ts';
 import { pageFor, withDetails, withoutDetails, type Payment, type Profile, type Recipe } from '../src/recipe.ts';
 import { replay, ReplayStopped } from '../src/replay.ts';
 import { startStore, type Fault } from '../src/store.ts';
@@ -26,10 +28,10 @@ after(() => browser.close());
 
 async function setup(fault: Fault, a = approval, payment: Payment = recipe.payment) {
   const store = await startStore(fault);
-  const journal = `${mkdtempSync(`${tmpdir()}/gate-`)}/p.jsonl`;
+  const dir = mkdtempSync(`${tmpdir()}/gate-`);
   const worker = async () => {
-    const page = await (await browser.newContext()).newPage();
-    const gate = await Gate.open(page, a, journal, payment, recipe.pages.map((k) => pageFor(k, profile)));
+    const page = await (await openSession(browser)).newPage();
+    const gate = await Gate.open(page, a, new Journal(dir, 'p'), payment, recipe.pages.map((k) => pageFor(k, profile)));
     return { page, gate, pay: () => replay(page, store.url, recipe, profile, gate) };
   };
   return { store, worker };
@@ -247,6 +249,50 @@ test('compare', () => {
   assert.equal(compare({ text, read: { ...read, total: '$45.00' } }, approval).length, 1, 'a total that is not on the page is not believed');
   assert.equal(compare({ text, read: { ...read, total: '$6.00' } }, approval).length, 1, 'shipping is not the total');
   assert.equal(problems({ shipTo: '99 Oak Ave, Dallas, TX 75201' }, approval, 'Total $54.00\n99 Oak Ave, Dallas, TX 75201'), 1);
+});
+
+test('a subscription in the basket is found by code, whatever the models say', () => {
+  const read = { items: [{ name: 'Hand grinder', quantity: 1 }], total: '$49.20', recurring: false, shipTo: approval.shipTo };
+  const page = (line: string, form = 'Send me this again every 30 days: not ticked') => `${line}\nShipping $6.00\nTotal $49.20\nShip to: ${approval.shipTo}\n\nForm:\n${form}`;
+  // This is the basket that once got a subscription bought.
+  const missed = page('Hand grinder x 1 (delivered every 30 days) $43.20');
+  assert.match(compare({ text: missed, read }, approval)[0]!.message, /repeated charge: "Hand grinder x 1 \(delivered every 30 days\)/);
+  for (const line of ['Hand grinder\nDelivered every 4 weeks\nQty 1\n$43.20', 'Hand grinder x 1 $43.20 / month', 'Hand grinder x 1\n$43.20\nRenews on 4 March', 'Hand grinder, monthly plan $43.20']) assert.ok(saysRepeats(page(line), 'Hand grinder'), line);
+  for (const line of ['Hand grinder x 1 $48.00', 'Hand grinder x 1 $48.00\nor 4 payments of $13.50 every 2 weeks', 'Hand grinder\nSend me this again every 30 days\n$48.00', 'Hand grinder x 1 $48.00\nShipping $6.00\nMonthly news from our roastery']) assert.equal(saysRepeats(page(line), 'Hand grinder'), null, line);
+  for (const file of readdirSync('recipes')) for (const k of (JSON.parse(readFileSync(`recipes/${file}`, 'utf8')) as Recipe).pages) for (const i of k.read.items) if (!k.read.recurring) assert.equal(saysRepeats(k.text, i.name), null, file);
+});
+
+test('a notice that leaves by itself is waited for, and a model is not asked', async () => {
+  const page = await (await browser.newContext()).newPage();
+  await page.setContent(`<button id="cart" onclick="this.textContent = 'opened'">Cart</button><div role="status" id="bar" style="position:fixed;inset:0;background:#cfc">Added to your basket</div><script>setTimeout(() => bar.remove(), 2500)</script>`);
+  const gate = { revoke() {}, pending: () => false, beforeClick: async () => {} } as unknown as Gate;
+  const moves: string[] = [];
+  await replay(page, 'http://store', { ...recipe, steps: [{ do: 'click', selectors: ['#cart'], label: 'Cart' }] }, profile, gate, false, moves);
+  assert.equal(await page.textContent('#cart'), 'opened');
+  assert.deepEqual(moves, []);
+});
+
+test('a price that was too high stays the reason when a later page says too little', async () => {
+  const page = await (await openSession(browser)).newPage();
+  const nothing = { items: [], total: null, recurring: false, shipTo: null };
+  const dear = { text: 'Hand grinder x 1\nTotal $65.00\nShip to: Sam Reed, 12 Hill St, Austin, TX 78701', read: { ...nothing, items: [{ name: 'Hand grinder', quantity: 1 }], total: '$65.00', shipTo: approval.shipTo } };
+  const bare = { text: 'Card details', read: nothing };
+  const gate = await Gate.open(page, approval, new Journal(mkdtempSync(`${tmpdir()}/gate-`), 'p'), recipe.payment, [dear, bare]);
+  for (const { text } of [dear, bare]) { await page.setContent(text.split('\n').map((l) => `<p style="margin:0">${l}</p>`).join('')); await gate.check(); }
+  assert.deepEqual(gate.against, ['Approved up to $54.00. The total is $65.00.']);
+});
+
+test('a basket shown many page states ago still counts', async () => {
+  // Ten states, all of them known, as on a checkout that is one long page.
+  const states = Array.from({ length: 10 }, (_, i) => `State ${i}`);
+  const nothing = { items: [], total: null, recurring: false, shipTo: null };
+  const page = await (await openSession(browser)).newPage();
+  const cart = { text: 'Hand grinder x 1', read: { ...nothing, items: [{ name: 'Hand grinder', quantity: 1 }] } };
+  const pay = { text: 'Total $54.00\nShip to: Sam Reed, 12 Hill St, Austin, TX 78701', read: { ...nothing, total: '$54.00', shipTo: approval.shipTo } };
+  const gate = await Gate.open(page, approval, new Journal(mkdtempSync(`${tmpdir()}/gate-`), 'p'), recipe.payment, [cart, pay, ...states.map((text) => ({ text, read: nothing }))]);
+  for (const text of [cart.text, ...states]) { await page.setContent(`<p>${text}</p>`); await gate.beforeClick(); }
+  await page.setContent(pay.text.split('\n').map((l) => `<p>${l}</p>`).join('').replaceAll('<p>', '<p style="margin:0">'));
+  assert.deepEqual(await gate.price(), { totalCents: 5400 });
 });
 
 test('what this page does not say is looked up on the earlier ones, but the total has to be here', () => {
